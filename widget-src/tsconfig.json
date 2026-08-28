@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "noImplicitAny": true,
+    "removeComments": true,
+    "preserveConstEnums": true,
+//    "outFile": "../../built/local/tsc.js",
+    "sourceMap": true,
+    "outDir": "./dist/",
+//    "target": "es5",
+//    "allowJs": true,
+//    "moduleResolution": "node",
+//    "allowImportingTsExtensions": true,
+//    "noEmit": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["**/*.spec.ts"]
+}
