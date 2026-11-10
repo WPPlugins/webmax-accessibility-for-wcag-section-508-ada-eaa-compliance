@@ -43,23 +43,17 @@ const initADA=(bodyEl:any, config:defaultConfigInt)=>{
         ],
     });
 
-    acElements.acToggleButton.onclick=()=>{
-        acElements.acFeatureList.toggleAttribute('data-show');
-        acElements.acOverlay.toggleAttribute('data-show');
+    // Open/close the panel and keep aria-expanded on the trigger in sync.
+    const togglePanel=()=>{
+        const isOpen=acElements.acFeatureList.toggleAttribute('data-show');
+        acElements.acOverlay.toggleAttribute('data-show', isOpen);
+        acElements.acToggleButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         popperInstance.update();
     }
 
-    acElements.acFeatureHeadClose.onclick=()=>{
-        acElements.acFeatureList.toggleAttribute('data-show');
-        acElements.acOverlay.toggleAttribute('data-show');
-        popperInstance.update();
-    }
-
-    acElements.acOverlay.onclick=()=>{
-        acElements.acFeatureList.toggleAttribute('data-show');
-        acElements.acOverlay.toggleAttribute('data-show');
-        popperInstance.update();
-    }
+    acElements.acToggleButton.onclick=togglePanel;
+    acElements.acFeatureHeadClose.onclick=togglePanel;
+    acElements.acOverlay.onclick=togglePanel;
 
     bodyEl.appendChild(acElements.acWrapper);
 }

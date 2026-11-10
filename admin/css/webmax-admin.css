@@ -1,5 +1,5 @@
 /**
- * Admin styles for WebMax Accessibility for WCAG, Section 508, ADA, EAA Compliance.
+ * Admin styles for WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA.
  *
  * @package Web_Accessibility_By_WebMax
  */
@@ -688,4 +688,18 @@
 	.webmax-statement-content {
 		color: #000;
 	}
+}
+
+/* 1.0.1: automated check score (page-only, widget turned off) */
+.webmax-automated-check h2 {
+	margin: 0 0 4px;
+}
+
+.webmax-automated-check-score {
+	margin: 0 0 12px;
+}
+
+.webmax-automated-check-score strong {
+	font-size: 38px;
+	line-height: 1;
 }

@@ -1,5 +1,5 @@
 /**
- * Admin JavaScript for WebMax Accessibility for WCAG, Section 508, ADA, EAA Compliance.
+ * Admin JavaScript for WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA.
  *
  * Handles tabs, color pickers, live preview, and AJAX forms.
  *
@@ -383,34 +383,27 @@
 	}
 
 	/**
-	 * Update score cards after an audit completes.
+	 * Update the automated check score after a check completes.
+	 * Only the page-only (widget turned off) score is shown; with-widget
+	 * scores and "improvement" figures are intentionally not displayed.
 	 *
 	 * @param {Object} dashboard Dashboard API payload.
 	 */
 	function renderDashboardAudit(dashboard) {
 		var audit = dashboard && dashboard.audit ? dashboard.audit : {};
-		var formatScore = function (value) {
-			return value === null || typeof value === 'undefined' ? '—' : Number(value).toFixed(2);
-		};
-		var improvement = audit.improvement;
-		var improvementLabel = formatScore(improvement);
+		var score = audit.without_widget_score;
 
-		if (improvement !== null && typeof improvement !== 'undefined' && Number(improvement) > 0) {
-			improvementLabel = '+' + improvementLabel;
-		}
-
-		$('#webmax-current-score').text(formatScore(audit.current_score));
-		$('#webmax-score-without').text(formatScore(audit.without_widget_score));
-		$('#webmax-score-with').text(formatScore(audit.with_widget_score));
-		$('#webmax-score-improvement').text(improvementLabel);
+		$('#webmax-automated-score').text(
+			score === null || typeof score === 'undefined' ? '\u2014' : Number(score).toFixed(2)
+		);
 
 		if (audit.audited_at) {
-			$('#webmax-audit-time').text('Last audited: ' + audit.audited_at);
+			$('#webmax-audit-time').text(webmaxAdmin.i18n.lastChecked.replace('%s', audit.audited_at));
 		}
 	}
 
 	/**
-	 * Run a measured accessibility comparison.
+	 * Run the automated check (page-only score).
 	 */
 	function initDashboard() {
 		$('#webmax-run-dashboard-audit').on('click', function () {
@@ -428,7 +421,7 @@
 					if (response && response.success && response.data.dashboard) {
 						renderDashboardAudit(response.data.dashboard);
 						showNotice(response.data.message || webmaxAdmin.i18n.auditComplete, 'success');
-						$btn.text('Run Again').prop('disabled', false);
+						$btn.text(webmaxAdmin.i18n.runCheckAgain).prop('disabled', false);
 						return;
 					}
 

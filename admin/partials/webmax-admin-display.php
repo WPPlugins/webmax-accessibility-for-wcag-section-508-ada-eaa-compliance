@@ -37,8 +37,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<span class="webmax-status-dot" aria-hidden="true"></span>
 				<?php
 				echo $is_active
-					? esc_html__( 'Web Accessibility is on', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' )
-					: esc_html__( 'Web Accessibility is off', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' );
+					? esc_html__( 'Accessibility widget is on', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' )
+					: esc_html__( 'Accessibility widget is off', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' );
 				?>
 			</span>
 		</div>

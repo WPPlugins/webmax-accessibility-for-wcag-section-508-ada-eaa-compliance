@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       WebMax Accessibility for WCAG, Section 508, ADA, EAA Compliance
+ * Plugin Name:       WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA
  * Plugin URI:        https://webmax.co/integrations/wordpress
  * Description:       Add a WebMax accessibility widget so visitors can adjust text, contrast, and navigation for WCAG, Section 508, ADA, and EAA needs.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 5.0
  * Requires PHP:      7.4
  * Author:            WebMax
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Current plugin version.
  */
-define( 'WEBMAX_VERSION', '1.0.0' );
+define( 'WEBMAX_VERSION', '1.0.1' );
 
 /**
  * Plugin directory path (with trailing slash).
@@ -44,7 +44,7 @@ define( 'WEBMAX_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 /**
  * Script query version parameter.
  */
-define( 'WEBMAX_SCRIPT_VERSION', '1.0' );
+define( 'WEBMAX_SCRIPT_VERSION', '1.0.1' );
 
 /**
  * Backend API base URL (Laravel /api/v1).

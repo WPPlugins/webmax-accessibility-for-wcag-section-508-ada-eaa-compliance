@@ -70,7 +70,7 @@ class WebMax_Public {
 			return $this->should_load;
 		}
 
-		// WebMax's authenticated comparison audit uses this request-only flag
+		// WebMax's authenticated automated check uses this request-only flag
 		// to measure the same page without plugin output.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only rendering flag.
 		$audit_mode = isset( $_GET['webmax_audit'] ) ? sanitize_key( wp_unslash( $_GET['webmax_audit'] ) ) : '';

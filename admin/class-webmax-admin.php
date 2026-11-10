@@ -144,9 +144,12 @@ class WebMax_Admin {
 					'loadingSettings'    => __( 'Loading settings from WebMax…', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 					'connectToCustomize' => __( 'Connect your account under Plan & Subscription to sync settings with WebMax.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 					'planMissing'        => __( 'This plan is missing an ID. Reload the page and try again.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
-					'runningAudit'       => __( 'Running two accessibility scans. This may take a few minutes…', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
-					'auditComplete'      => __( 'Accessibility comparison completed.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
-					'auditError'         => __( 'Could not complete the accessibility comparison.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
+					'runningAudit'       => __( 'Running the automated check. This may take a few minutes…', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
+					'auditComplete'      => __( 'Automated check completed.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
+					/* translators: %s: date and time of the last automated check */
+					'lastChecked'         => __( 'Last checked: %s', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
+					'runCheckAgain'       => __( 'Run check again', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
+					'auditError'         => __( 'Could not complete the automated check.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 				),
 			)
 		);
@@ -160,7 +163,7 @@ class WebMax_Admin {
 	 */
 	public function add_plugin_admin_menu() {
 		add_menu_page(
-			__( 'WebMax Accessibility for WCAG, Section 508, ADA, EAA Compliance', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
+			__( 'WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 			__( 'WebMax', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 			'manage_options',
 			'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance',
@@ -171,7 +174,7 @@ class WebMax_Admin {
 
 		add_submenu_page(
 			'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance',
-			__( 'WebMax Accessibility for WCAG, Section 508, ADA, EAA Compliance', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
+			__( 'WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 			__( 'Accessibility Controls', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 			'manage_options',
 			'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance',
@@ -450,7 +453,7 @@ class WebMax_Admin {
 			if ( is_wp_error( $dashboard_result ) ) {
 				$dashboard_error = $dashboard_result->get_error_message();
 			} else {
-				$dashboard = $dashboard_result;
+				$dashboard = self::strip_widget_scores( $dashboard_result );
 			}
 
 			$sub = WebMax_API::get_subscription( $settings['app_id'] );
@@ -829,7 +832,30 @@ class WebMax_Admin {
 	}
 
 	/**
-	 * AJAX: Run the measured with/without-widget accessibility audit.
+	 * Remove with-widget scores from a dashboard payload before it reaches the browser.
+	 *
+	 * The plugin only shows the page-only (widget turned off) automated check score.
+	 * Older WebMax API responses also include with_widget_score, current_score
+	 * (= with-widget) and improvement; those are dropped here.
+	 *
+	 * @since 1.0.1
+	 * @param mixed $dashboard Dashboard API payload.
+	 * @return mixed
+	 */
+	public static function strip_widget_scores( $dashboard ) {
+		if ( is_array( $dashboard ) && isset( $dashboard['audit'] ) && is_array( $dashboard['audit'] ) ) {
+			unset(
+				$dashboard['audit']['with_widget_score'],
+				$dashboard['audit']['current_score'],
+				$dashboard['audit']['improvement'],
+				$dashboard['audit']['with_widget_failure']
+			);
+		}
+		return $dashboard;
+	}
+
+	/**
+	 * AJAX: Run the automated check and return only the page-only score.
 	 *
 	 * @since 1.0.0
 	 * @return void
@@ -859,8 +885,8 @@ class WebMax_Admin {
 
 		wp_send_json_success(
 			array(
-				'message'   => __( 'Accessibility comparison completed.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
-				'dashboard' => $result,
+				'message'   => __( 'Automated check completed.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
+				'dashboard' => self::strip_widget_scores( $result ),
 			)
 		);
 	}

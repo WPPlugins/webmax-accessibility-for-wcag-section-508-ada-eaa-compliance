@@ -38,7 +38,7 @@ class WebMax_Activator {
 				esc_html(
 					sprintf(
 						/* translators: 1: required PHP version, 2: current PHP version */
-						__( 'WebMax Accessibility for WCAG, Section 508, ADA, EAA Compliance requires PHP %1$s or higher. You are running PHP %2$s.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
+						__( 'WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA requires PHP %1$s or higher. You are running PHP %2$s.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 						$min_php,
 						PHP_VERSION
 					)
@@ -54,7 +54,7 @@ class WebMax_Activator {
 				esc_html(
 					sprintf(
 						/* translators: 1: required WordPress version, 2: current WordPress version */
-						__( 'WebMax Accessibility for WCAG, Section 508, ADA, EAA Compliance requires WordPress %1$s or higher. You are running WordPress %2$s.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
+						__( 'WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA requires WordPress %1$s or higher. You are running WordPress %2$s.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 						$min_wp,
 						$wp_version
 					)

@@ -4,6 +4,18 @@ import {features, featuresMap, groupsMap} from "./enums";
 import featureList from "../components/featureList";
 import toggleButton from "../components/toggleButton";
 
+/**
+ * Language for the widget's text-to-speech (P1-3): the page's own declaration
+ * (<html lang>, then <meta http-equiv="content-language">), then the browser's
+ * language. Read-only: never written back to the page.
+ */
+export const pageLanguage = (): string => {
+    const declared = document.documentElement.getAttribute('lang')
+        || document.querySelector('meta[http-equiv="content-language" i]')?.getAttribute('content')?.split(',')[0]
+        || '';
+    return declared.trim() || navigator.language || 'en-US';
+};
+
 const addReadingGuide=(bodyEl:HTMLBaseElement)=>{
     bodyEl.appendChild(acElements.acGuide);
     document.addEventListener('mousemove', function (event) {
@@ -39,7 +51,7 @@ function speakNearestText(event:any) {
 
     const synth = window.speechSynthesis;
     const utterance = new SpeechSynthesisUtterance();
-    utterance.lang="en-US";
+    utterance.lang=pageLanguage();
     // utterance.voice= voice;
     utterance.volume = 1;
     utterance.rate = values.speechRate;
@@ -552,6 +564,7 @@ function HTMLMagnifier(options:any) {
         const acOverlay =document.getElementById("ac-overlay")
         await acFeatures.removeAttribute("data-show")
         await acOverlay.removeAttribute("data-show")
+        document.getElementById("ac-toggle")?.setAttribute("aria-expanded","false")
 
         let left, top;
         if (event) {
@@ -695,11 +708,13 @@ const voiceRecognition=(start=true,bodyEl:HTMLBaseElement)=>{
                 // @ts-ignore
                 featureList.setAttribute('data-show',"true");
                 acElements.acOverlay.setAttribute('data-show',"true");
+                acElements.acToggleButton.setAttribute('aria-expanded','true');
             }
             if (transcript.includes("close widget")){
                 // @ts-ignore
                 featureList.removeAttribute('data-show');
                 acElements.acOverlay.removeAttribute('data-show');
+                acElements.acToggleButton.setAttribute('aria-expanded','false');
             }
             if (transcript.includes("align right")){
                 bodyEl.classList.add(featuresMap.ac_align_right)
@@ -889,84 +904,9 @@ const handelSize=(key:any)=>{
     el.classList.add(key)
 }
 
-// keyboard shortcut
-const handelKeyboardShortcut=($event:any,bodyEl:HTMLBaseElement)=>{
-    const acHandle=document.getElementById("ac-handle");
-    if (acHandle){
-        bodyEl.removeChild(acHandle)
-    }
-
-    if ($event.ctrlKey && ($event.key === "o" || $event.key === "O")){
-        // @ts-ignore
-        toggleButton.click()
-    }
-
-    if ($event.ctrlKey && ($event.key === ".")){
-        if (bodyEl.classList.contains(featuresMap.ac_text_to_voice)){
-            bodyEl.classList.remove(featuresMap.ac_text_to_voice)
-        }else {
-            bodyEl.classList.add(featuresMap.ac_text_to_voice)
-        }
-        return handelTextVoice(featuresMap.ac_text_to_voice,bodyEl);
-    }
-
-    if ($event.ctrlKey && ($event.key === "1")){
-        handelProfileSelect(groupsMap.ac_seizure_safe,bodyEl)
-    }
-
-    if ($event.ctrlKey && ($event.key === "2")){
-        handelProfileSelect(groupsMap.ac_vision_impaired,bodyEl)
-    }
-
-    if ($event.ctrlKey && ($event.key === "3")){
-        handelProfileSelect(groupsMap.ac_adhd_friendly,bodyEl)
-    }
-
-    if ($event.ctrlKey && ($event.key === "4")){
-        handelProfileSelect(groupsMap.ac_cognitive_disability,bodyEl)
-    }
-
-    if ($event.ctrlKey && ($event.key === "5")){
-        handelProfileSelect(groupsMap.ac_keyboard_navigation,bodyEl)
-    }
-
-    if ($event.ctrlKey && ($event.key === "6")){
-        handelProfileSelect(groupsMap.ac_blind_users,bodyEl)
-    }
-
-    if ($event.ctrlKey && ($event.key === "7")){
-        handelProfileSelect(groupsMap.ac_color_blind,bodyEl)
-    }
-
-    if ($event.ctrlKey && ($event.key === "8")){
-        handelProfileSelect(groupsMap.ac_dyslexia,bodyEl)
-    }
-
-    if ($event.ctrlKey && ($event.key === "0")){
-        resetTool(bodyEl)
-    }
-
-    if ($event.ctrlKey && (($event.key === "m")|| ($event.key === "M"))){
-        const acMagnifier=document.getElementById("ac-magnifier");
-        if (acMagnifier){
-            bodyEl.removeChild(acMagnifier)
-        }else {
-            // @ts-ignore
-            const magnifier = new HTMLMagnifier();
-            // @ts-ignore
-            magnifier.show();
-        }
-    }
-
-    // if ($event.ctrlKey && ($event.key === "/")){
-    //     if (bodyEl.classList.contains(featuresMap.ac_voice_control)){
-    //         bodyEl.classList.remove(featuresMap.ac_voice_control)
-    //     }else {
-    //         bodyEl.classList.add(featuresMap.ac_voice_control)
-    //     }
-    //     return voiceRecognition(true);
-    // }
-}
+// P1-7: the Ctrl+O / Ctrl+. / Ctrl+0-8 / Ctrl+M shortcut handler was removed.
+// Those keys clash with browser and screen-reader shortcuts (Ctrl+O open file,
+// Ctrl+1-8 switch tab, Ctrl+0 reset zoom) and it was never wired up in this build.
 
 //Reset button action
 function resetTool(bodyEl:HTMLBaseElement) {
@@ -1015,6 +955,5 @@ export {
     removeBodyClasses,
     buttonAction,
     handelSize,
-    handelKeyboardShortcut,
     resetTool
 };

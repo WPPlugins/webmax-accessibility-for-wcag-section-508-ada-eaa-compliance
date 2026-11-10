@@ -2,50 +2,647 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WebMax Accessibility for WCAG, Section 508, ADA, EAA Compliance 1.0.0\n"
-"Report-Msgid-Bugs-To: https://webmax.co/\n"
-"POT-Creation-Date: 2026-07-23 00:00+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Project-Id-Version: WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA 1.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/webmax-accessibility-for-wcag-section-508-ada-eaa-compliance\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-10T18:35:33+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: webmax-accessibility-for-wcag-section-508-ada-eaa-compliance\n"
 
-msgid "WebMax Accessibility for WCAG, Section 508, ADA, EAA Compliance"
+#. Plugin Name of the plugin
+#: webmax-accessibility-for-wcag-section-508-ada-eaa-compliance.php
+#: admin/class-webmax-admin.php:166
+#: admin/class-webmax-admin.php:177
+msgid "WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA"
 msgstr ""
 
+#. Plugin URI of the plugin
+#: webmax-accessibility-for-wcag-section-508-ada-eaa-compliance.php
+msgid "https://webmax.co/integrations/wordpress"
+msgstr ""
+
+#. Description of the plugin
+#: webmax-accessibility-for-wcag-section-508-ada-eaa-compliance.php
+msgid "Add a WebMax accessibility widget so visitors can adjust text, contrast, and navigation for WCAG, Section 508, ADA, and EAA needs."
+msgstr ""
+
+#. Author of the plugin
+#: webmax-accessibility-for-wcag-section-508-ada-eaa-compliance.php
+#: admin/class-webmax-admin.php:167
+#: admin/partials/webmax-settings-tab.php:175
 msgid "WebMax"
 msgstr ""
 
-msgid "Accessibility Controls"
+#. Author URI of the plugin
+#: webmax-accessibility-for-wcag-section-508-ada-eaa-compliance.php
+msgid "https://webmax.co/"
 msgstr ""
 
-msgid "Customize Widget"
+#: admin/class-webmax-admin.php:127
+msgid "Saving…"
 msgstr ""
 
-msgid "Plan & Subscription"
-msgstr ""
-
-msgid "Accessibility Statement"
-msgstr ""
-
-msgid "Publish Changes"
-msgstr ""
-
+#: admin/class-webmax-admin.php:128
+#: admin/class-webmax-admin.php:530
 msgid "Settings saved."
 msgstr ""
 
+#: admin/class-webmax-admin.php:129
+msgid "Could not save settings. Please try again."
+msgstr ""
+
+#: admin/class-webmax-admin.php:130
+msgid "Connecting…"
+msgstr ""
+
+#: admin/class-webmax-admin.php:131
+#: admin/class-webmax-admin.php:640
 msgid "Account connected."
 msgstr ""
 
+#: admin/class-webmax-admin.php:132
+msgid "Could not connect account. Please check your credentials."
+msgstr ""
+
+#: admin/class-webmax-admin.php:133
+msgid "Disconnecting…"
+msgstr ""
+
+#: admin/class-webmax-admin.php:134
+#: admin/class-webmax-admin.php:678
 msgid "Account disconnected."
 msgstr ""
 
-msgid "Web Accessibility is on"
+#: admin/class-webmax-admin.php:135
+msgid "Could not disconnect account."
 msgstr ""
 
-msgid "Web Accessibility is off"
+#: admin/class-webmax-admin.php:136
+#: admin/partials/webmax-statement-tab.php:37
+msgid "Loading statement…"
+msgstr ""
+
+#: admin/class-webmax-admin.php:137
+msgid "Could not load accessibility statement."
+msgstr ""
+
+#: admin/class-webmax-admin.php:138
+msgid "Are you sure you want to disconnect your account? The widget will stop loading on your site."
+msgstr ""
+
+#: admin/class-webmax-admin.php:139
+msgid "Could not start checkout. Please try again."
+msgstr ""
+
+#: admin/class-webmax-admin.php:140
+msgid "Could not open billing portal. Please try again."
+msgstr ""
+
+#: admin/class-webmax-admin.php:141
+msgid "Redirecting to WebMax payment…"
+msgstr ""
+
+#: admin/class-webmax-admin.php:142
+msgid "Opening WebMax billing…"
+msgstr ""
+
+#: admin/class-webmax-admin.php:143
+msgid "Refreshing subscription…"
+msgstr ""
+
+#: admin/class-webmax-admin.php:144
+msgid "Loading settings from WebMax…"
+msgstr ""
+
+#: admin/class-webmax-admin.php:145
+msgid "Connect your account under Plan & Subscription to sync settings with WebMax."
+msgstr ""
+
+#: admin/class-webmax-admin.php:146
+msgid "This plan is missing an ID. Reload the page and try again."
+msgstr ""
+
+#: admin/class-webmax-admin.php:147
+msgid "Running the automated check. This may take a few minutes…"
+msgstr ""
+
+#: admin/class-webmax-admin.php:148
+#: admin/class-webmax-admin.php:888
+msgid "Automated check completed."
+msgstr ""
+
+#. translators: %s: date and time of the last automated check
+#: admin/class-webmax-admin.php:150
+#: admin/partials/webmax-dashboard-tab.php:122
+#, php-format
+msgid "Last checked: %s"
+msgstr ""
+
+#: admin/class-webmax-admin.php:151
+#: admin/partials/webmax-dashboard-tab.php:97
+msgid "Run check again"
+msgstr ""
+
+#: admin/class-webmax-admin.php:152
+msgid "Could not complete the automated check."
+msgstr ""
+
+#: admin/class-webmax-admin.php:178
+msgid "Accessibility Controls"
+msgstr ""
+
+#: admin/class-webmax-admin.php:331
+msgid "English"
+msgstr ""
+
+#: admin/class-webmax-admin.php:332
+msgid "Spanish"
+msgstr ""
+
+#: admin/class-webmax-admin.php:333
+msgid "French"
+msgstr ""
+
+#: admin/class-webmax-admin.php:334
+msgid "German"
+msgstr ""
+
+#: admin/class-webmax-admin.php:335
+msgid "Italian"
+msgstr ""
+
+#: admin/class-webmax-admin.php:336
+msgid "Portuguese"
+msgstr ""
+
+#: admin/class-webmax-admin.php:337
+msgid "Dutch"
+msgstr ""
+
+#: admin/class-webmax-admin.php:338
+msgid "Polish"
+msgstr ""
+
+#: admin/class-webmax-admin.php:339
+msgid "Russian"
+msgstr ""
+
+#: admin/class-webmax-admin.php:340
+msgid "Chinese (Simplified)"
+msgstr ""
+
+#: admin/class-webmax-admin.php:341
+msgid "Japanese"
+msgstr ""
+
+#: admin/class-webmax-admin.php:342
+msgid "Korean"
+msgstr ""
+
+#: admin/class-webmax-admin.php:343
+msgid "Arabic"
+msgstr ""
+
+#: admin/class-webmax-admin.php:344
+msgid "Hebrew"
+msgstr ""
+
+#: admin/class-webmax-admin.php:345
+msgid "Swedish"
+msgstr ""
+
+#: admin/class-webmax-admin.php:346
+msgid "Danish"
+msgstr ""
+
+#: admin/class-webmax-admin.php:347
+msgid "Finnish"
+msgstr ""
+
+#: admin/class-webmax-admin.php:348
+msgid "Norwegian"
+msgstr ""
+
+#: admin/class-webmax-admin.php:382
+msgid "Plan"
+msgstr ""
+
+#. translators: %s: formatted visit count
+#: admin/class-webmax-admin.php:386
+#, php-format
+msgid "%s requests / month"
+msgstr ""
+
+#: admin/class-webmax-admin.php:396
+msgid "Start Trial"
+msgstr ""
+
+#: admin/class-webmax-admin.php:397
+msgid "Get This Plan"
+msgstr ""
+
+#: admin/class-webmax-admin.php:496
+#: admin/class-webmax-admin.php:547
+#: admin/class-webmax-admin.php:587
+#: admin/class-webmax-admin.php:658
+#: admin/class-webmax-admin.php:693
+#: admin/class-webmax-admin.php:759
+#: admin/class-webmax-admin.php:805
+#: admin/class-webmax-admin.php:868
+#: admin/class-webmax-admin.php:905
+msgid "Permission denied."
+msgstr ""
+
+#: admin/class-webmax-admin.php:554
+#: admin/class-webmax-admin.php:700
+#: admin/class-webmax-admin.php:766
+#: admin/class-webmax-admin.php:812
+#: admin/class-webmax-admin.php:875
+#: admin/class-webmax-admin.php:914
+msgid "Please connect your account first."
+msgstr ""
+
+#: admin/class-webmax-admin.php:570
+msgid "Settings loaded from WebMax."
+msgstr ""
+
+#: admin/class-webmax-admin.php:598
+msgid "Email and password are required."
+msgstr ""
+
+#: admin/class-webmax-admin.php:604
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: admin/class-webmax-admin.php:618
+msgid "Invalid credentials or API error."
+msgstr ""
+
+#: admin/class-webmax-admin.php:710
+msgid "Please choose a plan."
+msgstr ""
+
+#: admin/class-webmax-admin.php:733
+msgid "Payment URL was not returned."
+msgstr ""
+
+#: admin/class-webmax-admin.php:783
+msgid "Portal URL was not returned."
+msgstr ""
+
+#: admin/class-webmax-admin.php:828
+msgid "Subscription updated."
+msgstr ""
+
+#: admin/class-webmax-admin.php:928
+msgid "Statement content was empty."
+msgstr ""
+
+#: admin/partials/webmax-admin-display.php:40
+msgid "Accessibility widget is on"
+msgstr ""
+
+#: admin/partials/webmax-admin-display.php:41
+msgid "Accessibility widget is off"
+msgstr ""
+
+#: admin/partials/webmax-admin-display.php:47
+msgid "Settings tabs"
+msgstr ""
+
+#: admin/partials/webmax-admin-display.php:54
+msgid "Dashboard"
+msgstr ""
+
+#: admin/partials/webmax-admin-display.php:62
+msgid "Customize Widget"
+msgstr ""
+
+#: admin/partials/webmax-admin-display.php:70
+msgid "Plan & Subscription"
+msgstr ""
+
+#: admin/partials/webmax-admin-display.php:78
+#: admin/partials/webmax-statement-tab.php:19
+msgid "Accessibility Statement"
+msgstr ""
+
+#: admin/partials/webmax-dashboard-tab.php:45
+msgid "Connect your WebMax account under Plan & Subscription to view status, usage, and an automated check score."
+msgstr ""
+
+#: admin/partials/webmax-dashboard-tab.php:55
+msgid "Current Status"
+msgstr ""
+
+#: admin/partials/webmax-dashboard-tab.php:60
+msgid "No active plan"
+msgstr ""
+
+#: admin/partials/webmax-dashboard-tab.php:66
+msgid "Trial Limit"
+msgstr ""
+
+#: admin/partials/webmax-dashboard-tab.php:66
+msgid "Monthly Limit"
+msgstr ""
+
+#: admin/partials/webmax-dashboard-tab.php:72
+msgid "Usage"
+msgstr ""
+
+#. translators: %s: number of used page views
+#: admin/partials/webmax-dashboard-tab.php:80
+#, php-format
+msgid "%s used"
+msgstr ""
+
+#: admin/partials/webmax-dashboard-tab.php:93
+msgid "Automated check score (this page only)"
+msgstr ""
+
+#: admin/partials/webmax-dashboard-tab.php:94
+msgid "Some issues can only be found by a manual review."
+msgstr ""
+
+#: admin/partials/webmax-dashboard-tab.php:97
+msgid "Run automated check"
+msgstr ""
+
+#. translators: %s: URL of the page that was checked
+#: admin/partials/webmax-dashboard-tab.php:111
+#, php-format
+msgid "Page checked: %s (your home page, scanned with the WebMax widget turned off)"
+msgstr ""
+
+#: admin/partials/webmax-dashboard-tab.php:127
+msgid "No automated check has been run yet."
+msgstr ""
+
+#: admin/partials/webmax-dashboard-tab.php:132
+msgid "This score comes from an automated scan of one page. It is not a compliance certification, and a high score does not mean the site is fully accessible."
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:26
+msgid "Connect your WebMax account under Plan & Subscription to sync customization with the cloud and activate the widget on this site."
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:35
+msgid "Interface Customization"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:38
+msgid "Interface Lead Color"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:48
+msgid "Interface Header Content"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:57
+msgid "Interface Language"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:68
+msgid "Accessibility Statement Link"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:78
+msgid "Interface Position"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:80
+#: admin/partials/webmax-settings-tab.php:111
+msgid "Right"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:81
+#: admin/partials/webmax-settings-tab.php:110
+msgid "Left"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:87
+msgid "Trigger Customization"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:90
+msgid "Trigger Button Color"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:101
+msgid "Trigger Vertical Position"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:103
+msgid "Top"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:104
+msgid "Bottom"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:108
+msgid "Trigger Horizontal Position"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:118
+msgid "Trigger Size"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:120
+msgid "Small"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:121
+msgid "Medium"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:122
+msgid "Large"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:126
+msgid "Trigger Horizontal Offset"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:137
+msgid "Trigger Vertical Offset"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:149
+msgid "Save"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:158
+msgid "Live Preview"
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:179
+msgid "Accessibility controls"
+msgstr ""
+
+#: admin/partials/webmax-statement-tab.php:23
+msgid "Print"
+msgstr ""
+
+#: admin/partials/webmax-statement-tab.php:32
+msgid "Connect your account in the Plan & Subscription tab to view and print your accessibility statement."
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:24
+msgid "Payment completed. Click Refresh Status if your plan does not update right away."
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:28
+msgid "Checkout was cancelled. No changes were made."
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:33
+msgid "Account"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:40
+msgid "Connected as"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:47
+msgid "Site app ID:"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:55
+msgid "Domain:"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:64
+msgid "Subscription"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:70
+msgid "None"
+msgstr ""
+
+#. translators: %s: expiry date
+#: admin/partials/webmax-subscription-tab.php:78
+#, php-format
+msgid "Expires: %s"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:86
+msgid "You have an unpaid order. Choose a plan again or complete payment on WebMax."
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:94
+msgid "Manage on WebMax"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:97
+msgid "Refresh Status"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:100
+msgid "Disconnect Account"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:106
+msgid "Connect your WebMax account to sync settings, activate the widget, and purchase a plan. Passwords are sent securely to WebMax and are never stored in WordPress."
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:113
+msgid "Email"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:123
+msgid "Password"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:134
+msgid "Log In"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:137
+msgid "Create Account"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:145
+msgid "Choose a Plan"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:147
+msgid "Plans are provided by WebMax. Payment is completed on webmax.co using the same checkout flow as the WebMax dashboard."
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:156
+msgid "No plans are available right now. Try again later."
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:160
+msgid "Billing period"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:162
+msgid "Monthly"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:163
+msgid "Yearly"
+msgstr ""
+
+#. translators: %s: price amount
+#: admin/partials/webmax-subscription-tab.php:186
+#, php-format
+msgid "$%s / month"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:210
+msgid "Connect account to subscribe"
+msgstr ""
+
+#. translators: 1: required PHP version, 2: current PHP version
+#: includes/class-webmax-activator.php:41
+#, php-format
+msgid "WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA requires PHP %1$s or higher. You are running PHP %2$s."
+msgstr ""
+
+#: includes/class-webmax-activator.php:46
+#: includes/class-webmax-activator.php:62
+msgid "Plugin Activation Error"
+msgstr ""
+
+#. translators: 1: required WordPress version, 2: current WordPress version
+#: includes/class-webmax-activator.php:57
+#, php-format
+msgid "WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA requires WordPress %1$s or higher. You are running WordPress %2$s."
+msgstr ""
+
+#: includes/class-webmax-api.php:53
+msgid "Please connect your WebMax account first."
+msgstr ""
+
+#: includes/class-webmax-api.php:85
+msgid "WebMax API request failed."
+msgstr ""
+
+#: includes/class-webmax-api.php:221
+msgid "Missing site ID."
+msgstr ""
+
+#: includes/class-webmax-api.php:250
+msgid "Invalid response from initWidget."
+msgstr ""
+
+#: includes/class-webmax-api.php:256
+msgid "initWidget request failed."
+msgstr ""
+
+#: includes/class-webmax-rest.php:73
+msgid "Missing siteID parameter."
+msgstr ""
+
+#: includes/class-webmax-rest.php:85
+msgid "Invalid siteID for this site."
 msgstr ""

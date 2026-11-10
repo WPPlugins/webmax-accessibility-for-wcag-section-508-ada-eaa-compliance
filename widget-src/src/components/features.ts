@@ -25,7 +25,7 @@ const initFeatures=(bodyEl:HTMLBaseElement, config:defaultConfigInt)=>{
             if (item.key==="ac-text-to-voice"){
                 button.onclick=()=>buttonAction(item.key,bodyEl);
                 const optionTop= createElement("div",'text-to-voice-top',false);
-                optionTop.innerHTML=`<svg role='img' xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">${item.icon}</svg> ${item.label}`;
+                optionTop.innerHTML=`<svg aria-hidden='true' focusable='false' xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">${item.icon}</svg> ${item.label}`;
 
                 const labels= createElement("div",'text-to-voice-labels');
                 labels.innerHTML=`<div class="text-to-voice-label" id="label1"></div>
@@ -38,7 +38,7 @@ const initFeatures=(bodyEl:HTMLBaseElement, config:defaultConfigInt)=>{
             // @ts-ignore
             else if (item?.['hasMultiple']){
                 const optionTop=createElement("div",'ac-options__item-top',false);
-                optionTop.innerHTML=`<svg role='img' xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">${item.icon}</svg> ${item.label}`;
+                optionTop.innerHTML=`<svg aria-hidden='true' focusable='false' xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">${item.icon}</svg> ${item.label}`;
 
                 const optionBottom= createElement("div",'ac-options__item-bottom',false);
 
@@ -47,7 +47,7 @@ const initFeatures=(bodyEl:HTMLBaseElement, config:defaultConfigInt)=>{
                     const optionButton= createElement("button",'ac-options__item-button',true,option.key);
                     optionButton.setAttribute('type','button')
                     optionButton.setAttribute('aria-label',`Option ${item.label}`)
-                    optionButton.innerHTML=`<svg role='img' xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">${option.icon}</svg>`;
+                    optionButton.innerHTML=`<svg aria-hidden='true' focusable='false' xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">${option.icon}</svg>`;
                     optionButton.onclick=()=>buttonAction(option.key,bodyEl);
                     optionBottom.appendChild(optionButton)
                 })
@@ -56,14 +56,14 @@ const initFeatures=(bodyEl:HTMLBaseElement, config:defaultConfigInt)=>{
             }
             else if (item?.['adjustment']){
                 const optionTop=createElement("div",'ac-options__item-top',false);
-                optionTop.innerHTML=`<svg role='img' xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">${item.icon}</svg> ${item.label}`;
+                optionTop.innerHTML=`<svg aria-hidden='true' focusable='false' xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">${item.icon}</svg> ${item.label}`;
 
                 const optionBottom= createElement("div",'ac-adjust-bar',false);
 
                 const arrowButtonLeft= createElement("button",'ac-adjust-bar__left',false);
                 arrowButtonLeft.setAttribute('type','button')
                 arrowButtonLeft.setAttribute('aria-label',`Adjust left ${item.label}`)
-                arrowButtonLeft.innerHTML=`<svg role='img' viewBox="0 0 24 24">
+                arrowButtonLeft.innerHTML=`<svg aria-hidden='true' focusable='false' viewBox="0 0 24 24">
                                         <path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"></path>
                                     </svg>`;
                 // @ts-ignore
@@ -72,7 +72,7 @@ const initFeatures=(bodyEl:HTMLBaseElement, config:defaultConfigInt)=>{
                 const arrowButtonRight= createElement("button",'ac-adjust-bar__right',false);
                 arrowButtonRight.setAttribute('type','button')
                 arrowButtonRight.setAttribute('aria-label',`Adjust right ${item.label}`)
-                arrowButtonRight.innerHTML=`<svg role='img' viewBox="0 0 24 24">
+                arrowButtonRight.innerHTML=`<svg aria-hidden='true' focusable='false' viewBox="0 0 24 24">
                                         <path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path>
                                     </svg>`;
                 // @ts-ignore
@@ -93,7 +93,7 @@ const initFeatures=(bodyEl:HTMLBaseElement, config:defaultConfigInt)=>{
                 button.appendChild(optionTop)
                 button.appendChild(optionBottom)
             }else {
-                button.innerHTML=`<svg role='img' xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">${item.icon}</svg> ${item.label}`;
+                button.innerHTML=`<svg aria-hidden='true' focusable='false' xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">${item.icon}</svg> ${item.label}`;
                 button.onclick=()=>buttonAction(item.key,bodyEl);
             }
             options.appendChild(button);

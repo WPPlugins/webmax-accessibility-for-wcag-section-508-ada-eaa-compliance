@@ -410,7 +410,7 @@ class WebMax_API {
 	}
 
 	/**
-	 * Fetch status, usage, and latest score comparison for the widget dashboard.
+	 * Fetch status, usage, and latest automated check for the widget dashboard.
 	 *
 	 * @since 1.0.0
 	 * @param string $app_id Site app ID.
