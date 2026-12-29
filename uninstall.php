@@ -24,6 +24,8 @@ function webmax_uninstall_cleanup() {
 		: '';
 
 	delete_option( 'webmax_settings' );
+	delete_transient( 'webmax_activation_redirect' );
+	delete_metadata( 'user', 0, 'webmax_connect_notice_dismissed', '', true );
 
 	if ( '' !== $app_id ) {
 		delete_transient( 'webmax_init_active_' . md5( $app_id ) );

@@ -215,10 +215,28 @@
 			$saveBtn.data('label', $saveBtn.text());
 		}
 
+		// 1.1.0: one-step setup card. The link under the button switches between Create Free Account and Sign In.
+		$('#webmax-mode-toggle').on('click', function () {
+			var $toggle = $(this);
+			var $form = $('#webmax-connect-form');
+			var $submit = $('#webmax-connect-submit');
+			var $pass = $form.find('[name="password"]');
+			var toLogin = $form.attr('data-mode') !== 'login';
+			var mode = toLogin ? 'login' : 'register';
+
+			$form.attr('data-mode', mode);
+			$form.find('[name="auth_action"]').val(mode);
+			$submit.text($submit.attr('data-label-' + mode));
+			$toggle.text($toggle.attr('data-text-' + mode));
+			$pass.attr('autocomplete', toLogin ? 'current-password' : 'new-password');
+			$('#webmax-notices').empty();
+			$form.find('[name="email"]').trigger('focus');
+		});
+
 		$('#webmax-connect-form').on('submit', function (e) {
 			e.preventDefault();
 			var $form = $(this);
-			var authAction = $(document.activeElement).val() || 'login';
+			var authAction = $form.find('[name="auth_action"]').val() || $(document.activeElement).val() || 'login';
 			var $buttons = $form.find('button[type="submit"]');
 
 			$buttons.prop('disabled', true);
@@ -234,7 +252,8 @@
 				.done(function (response) {
 					if (response && response.success) {
 						showNotice(response.data.message || webmaxAdmin.i18n.connected, 'success');
-						window.location.reload();
+						// 1.1.0: reload on the setup tab with ?connected=1 so the "Your toolbar is live" banner shows.
+						window.location.href = webmaxAdmin.connectedUrl || window.location.href;
 					} else {
 						var msg = (response && response.data && response.data.message) ? response.data.message : webmaxAdmin.i18n.connectError;
 						showNotice(msg, 'error');

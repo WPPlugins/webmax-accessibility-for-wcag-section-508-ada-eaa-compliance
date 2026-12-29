@@ -72,6 +72,9 @@ $webmax_percent_used = isset( $webmax_usage['percent_used'] ) ? min( 100, max( 0
 			<div class="webmax-usage-bar" aria-label="<?php esc_attr_e( 'Usage', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ); ?>">
 				<span style="width: <?php echo esc_attr( (string) $webmax_percent_used ); ?>%"></span>
 			</div>
+			<?php if ( isset( $free_usage ) && is_array( $free_usage ) ) : ?>
+				<p class="webmax-free-usage"><?php echo esc_html( WebMax_Free_Plan::usage_line( $free_usage ) ); ?></p>
+			<?php endif; ?>
 			<span class="description">
 				<?php
 				echo esc_html(

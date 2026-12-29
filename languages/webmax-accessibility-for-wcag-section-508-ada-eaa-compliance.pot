@@ -21,6 +21,9 @@ msgstr ""
 msgid "WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA"
 msgstr ""
 
+msgid "WebMax Accessibility Toolbar"
+msgstr ""
+
 #. Plugin URI of the plugin
 #: webmax-accessibility-for-wcag-section-508-ada-eaa-compliance.php
 msgid "https://webmax.co/integrations/wordpress"
@@ -304,11 +307,11 @@ msgid "Statement content was empty."
 msgstr ""
 
 #: admin/partials/webmax-admin-display.php:40
-msgid "Accessibility widget is on"
+msgid "Toolbar is on"
 msgstr ""
 
 #: admin/partials/webmax-admin-display.php:41
-msgid "Accessibility widget is off"
+msgid "Toolbar is off"
 msgstr ""
 
 #: admin/partials/webmax-admin-display.php:47
@@ -320,7 +323,7 @@ msgid "Dashboard"
 msgstr ""
 
 #: admin/partials/webmax-admin-display.php:62
-msgid "Customize Widget"
+msgid "Customize Toolbar"
 msgstr ""
 
 #: admin/partials/webmax-admin-display.php:70

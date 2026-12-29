@@ -95,10 +95,23 @@ class WebMax_REST {
 			if ( is_array( $error_data ) && isset( $error_data['status'] ) ) {
 				$status = (int) $error_data['status'];
 			}
+			// 1.1.0: webmax.co paused a free site at its monthly cap. Remember it (month + reset date only, no
+			// site key) so the owner sees the calm 100% notice in wp-admin.
+			if ( class_exists( 'WebMax_Free_Plan' ) ) {
+				WebMax_Free_Plan::record_cap_from_proxy( $status, is_array( $error_data ) && isset( $error_data['data'] ) ? $error_data['data'] : null );
+			}
+			// 1.1.0: pass the new free-plan fields through (never the site key): reason, plan, resets_on.
+			$pass     = array( 'status' => $status );
+			$upstream = is_array( $error_data ) && isset( $error_data['data'] ) && is_array( $error_data['data'] ) ? $error_data['data'] : array();
+			foreach ( array( 'reason', 'plan', 'resets_on' ) as $field ) {
+				if ( isset( $upstream[ $field ] ) && is_scalar( $upstream[ $field ] ) ) {
+					$pass[ $field ] = sanitize_text_field( (string) $upstream[ $field ] );
+				}
+			}
 			return new WP_Error(
 				$data->get_error_code(),
 				$data->get_error_message(),
-				array( 'status' => $status )
+				$pass
 			);
 		}
 

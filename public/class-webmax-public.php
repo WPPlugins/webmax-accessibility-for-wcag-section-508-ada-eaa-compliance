@@ -95,15 +95,29 @@ class WebMax_Public {
 			return $this->should_load;
 		}
 
-		$init = WebMax_API::get_init_widget( $app_id );
+		// 1.1.0: a status check (?check=1) that webmax.co does not count as a page view. In 1.0.1 this server-side
+		// check was a full initWidget call, so it was counted like a visitor (up to once every 5 minutes).
+		$init = WebMax_API::get_init_widget( $app_id, true );
 
 		if ( is_wp_error( $init ) ) {
+			$err    = $init->get_error_data();
+			$paused = is_array( $err ) && isset( $err['status'] ) && 429 === (int) $err['status'];
+			// A status check that answers "not now" (e.g. free plan paused at the cap, or license off) is a real answer.
+			$paused = $paused || ( is_array( $err ) && isset( $err['data']['check'] ) && true === $err['data']['check'] && isset( $err['status'] ) && (int) $err['status'] < 500 );
+			if ( $paused ) {
+				// The server's decision: do not load, check again in 5 minutes.
+				$this->should_load = false;
+				set_transient( $cache_key, 0, 5 * MINUTE_IN_SECONDS );
+				return false;
+			}
 			$this->should_load = WebMax::is_connected();
 			set_transient( $cache_key, $this->should_load ? 1 : 0, 2 * MINUTE_IN_SECONDS );
 			return $this->should_load;
 		}
 
-		$this->should_load = ! empty( $init['success'] ) && ! empty( $init['config'] );
+		$this->should_load = ! empty( $init['check'] )
+			? ! empty( $init['success'] )
+			: ( ! empty( $init['success'] ) && ! empty( $init['config'] ) );
 		set_transient( $cache_key, $this->should_load ? 1 : 0, 5 * MINUTE_IN_SECONDS );
 
 		return $this->should_load;

@@ -99,6 +99,9 @@ class WebMax {
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'add_plugin_admin_menu' );
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'register_settings' );
+		$this->loader->add_action( 'admin_init', $plugin_admin, 'maybe_activation_redirect' );
+		$this->loader->add_action( 'admin_notices', $plugin_admin, 'render_connect_notice' );
+		$this->loader->add_action( 'wp_ajax_webmax_dismiss_connect_notice', $plugin_admin, 'ajax_dismiss_connect_notice' );
 
 		$this->loader->add_action( 'wp_ajax_webmax_save_settings', $plugin_admin, 'ajax_save_settings' );
 		$this->loader->add_action( 'wp_ajax_webmax_connect_account', $plugin_admin, 'ajax_connect_account' );
@@ -123,6 +126,10 @@ class WebMax {
 		$plugin_rest   = new WebMax_REST();
 
 		$plugin_rest->register_hooks();
+
+		// Free plan notices, dismiss handler and the opt-in "Powered by" link (1.1.0).
+		$plugin_free = new WebMax_Free_Plan();
+		$plugin_free->register_hooks();
 
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );

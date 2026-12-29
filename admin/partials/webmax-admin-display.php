@@ -26,7 +26,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wrap webmax-admin-wrap">
 	<div class="webmax-header">
 		<div class="webmax-header-left">
-			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
+			<div class="webmax-brand">
+				<img class="webmax-brand-logo" src="<?php echo esc_url( WEBMAX_PLUGIN_URL . 'admin/images/webmax-logo-tm.png' ); ?>" width="113" height="32" alt="" />
+				<h1><?php esc_html_e( 'WebMax Accessibility Toolbar', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ); ?></h1>
+			</div>
 			<p class="webmax-site-url">
 				<span class="dashicons dashicons-admin-site-alt3" aria-hidden="true"></span>
 				<?php echo esc_html( home_url( '/' ) ); ?>
@@ -37,8 +40,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<span class="webmax-status-dot" aria-hidden="true"></span>
 				<?php
 				echo $is_active
-					? esc_html__( 'Accessibility widget is on', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' )
-					: esc_html__( 'Accessibility widget is off', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' );
+					? esc_html__( 'Toolbar is on', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' )
+					: esc_html__( 'Toolbar is off', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' );
 				?>
 			</span>
 		</div>
@@ -59,7 +62,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			role="tab"
 			aria-selected="<?php echo ( 'settings' === $active_tab ) ? 'true' : 'false'; ?>">
 			<span class="dashicons dashicons-admin-customizer" aria-hidden="true"></span>
-			<?php esc_html_e( 'Customize Widget', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ); ?>
+			<?php esc_html_e( 'Customize Toolbar', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ); ?>
 		</a>
 		<a href="#webmax-tab-subscription"
 			class="nav-tab webmax-tab <?php echo ( 'subscription' === $active_tab ) ? 'nav-tab-active' : ''; ?>"

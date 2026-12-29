@@ -210,9 +210,11 @@ class WebMax_API {
 	 *
 	 * @since 1.0.0
 	 * @param string $site_id Site app ID or Widget uuid.
+	 * @param bool   $check   1.1.0: status check only (?check=1). webmax.co does not count it as a page view and
+	 *                        returns no config. Use it for server-side checks; visitor page loads use the proxy.
 	 * @return array|WP_Error
 	 */
-	public static function get_init_widget( $site_id ) {
+	public static function get_init_widget( $site_id, $check = false ) {
 		$site_id = sanitize_text_field( $site_id );
 
 		if ( '' === $site_id ) {
@@ -223,7 +225,7 @@ class WebMax_API {
 		}
 
 		$base = preg_replace( '#v1/?$#', '', trailingslashit( WEBMAX_API_BASE_URL ) );
-		$url  = esc_url_raw( $base . 'initWidget?siteID=' . rawurlencode( $site_id ) );
+		$url  = esc_url_raw( $base . 'initWidget?siteID=' . rawurlencode( $site_id ) . ( $check ? '&check=1' : '' ) );
 
 		$response = wp_remote_get(
 			$url,
@@ -414,11 +416,12 @@ class WebMax_API {
 	 *
 	 * @since 1.0.0
 	 * @param string $app_id Site app ID.
+	 * @param int    $timeout Request timeout in seconds (1.1.0; the main Dashboard notice uses 5).
 	 * @return array|WP_Error
 	 */
-	public static function get_dashboard( $app_id ) {
+	public static function get_dashboard( $app_id, $timeout = 30 ) {
 		$app_id = sanitize_text_field( $app_id );
-		return self::request( 'GET', 'sites/' . rawurlencode( $app_id ) . '/dashboard', null, true );
+		return self::request( 'GET', 'sites/' . rawurlencode( $app_id ) . '/dashboard', null, true, $timeout );
 	}
 
 	/**

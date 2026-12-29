@@ -69,5 +69,10 @@ class WebMax_Activator {
 		// Use add_option so existing settings are preserved on reactivation.
 		// app_id is empty until the site owner connects a WebMax account.
 		add_option( 'webmax_settings', WebMax::get_default_settings() );
+
+		// 1.1.0: send the admin straight to the setup screen after a single Activate (skipped when already connected).
+		if ( ! WebMax::is_connected() ) {
+			set_transient( 'webmax_activation_redirect', 1, MINUTE_IN_SECONDS );
+		}
 	}
 }

@@ -49,6 +49,135 @@ class WebMax_Admin {
 	}
 
 	/**
+	 * Per-user meta key that remembers the "connect your free account" notice was dismissed.
+	 *
+	 * @since 1.1.0
+	 * @var   string
+	 */
+	const CONNECT_NOTICE_META = 'webmax_connect_notice_dismissed';
+
+	/**
+	 * URL of the Plan & Subscription tab (the one-step setup screen while not connected).
+	 *
+	 * @since 1.1.0
+	 * @param array $args Optional extra query args.
+	 * @return string
+	 */
+	public static function setup_url( $args = array() ) {
+		$query = array_merge(
+			array(
+				'page' => 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance',
+				'tab'  => 'subscription',
+			),
+			$args
+		);
+		return admin_url( 'admin.php?' . http_build_query( $query ) );
+	}
+
+	/**
+	 * After a single Activate, send the admin to the setup screen once.
+	 *
+	 * @since 1.1.0
+	 * @return void
+	 */
+	public function maybe_activation_redirect() {
+		if ( ! get_transient( 'webmax_activation_redirect' ) ) {
+			return;
+		}
+
+		// Always use it up, so it can never redirect twice.
+		delete_transient( 'webmax_activation_redirect' );
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only check of a WordPress core flag.
+		if ( isset( $_GET['activate-multi'] ) ) {
+			return;
+		}
+
+		if ( wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) || is_network_admin() ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'manage_options' ) || WebMax::is_connected() ) {
+			return;
+		}
+
+		wp_safe_redirect( self::setup_url() );
+		exit;
+	}
+
+	/**
+	 * Whether the "connect your free account" notice should show on this screen for this user.
+	 *
+	 * @since 1.1.0
+	 * @param string $page Current ?page= value.
+	 * @param string $tab  Current ?tab= value.
+	 * @return bool
+	 */
+	public function should_show_connect_notice( $page, $tab ) {
+		if ( ! current_user_can( 'manage_options' ) || WebMax::is_connected() ) {
+			return false;
+		}
+
+		if ( 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' === $page && 'subscription' === $tab ) {
+			return false;
+		}
+
+		return ! get_user_meta( get_current_user_id(), self::CONNECT_NOTICE_META, true );
+	}
+
+	/**
+	 * One dismissible wp-admin notice while the site is not connected.
+	 *
+	 * @since 1.1.0
+	 * @return void
+	 */
+	public function render_connect_notice() {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only display check.
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		$tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+		// phpcs:enable
+
+		if ( ! $this->should_show_connect_notice( $page, $tab ) ) {
+			return;
+		}
+
+		$nonce = wp_create_nonce( 'webmax_dismiss_connect_notice' );
+		?>
+		<div class="notice notice-warning is-dismissible webmax-connect-notice" data-nonce="<?php echo esc_attr( $nonce ); ?>">
+			<p>
+				<?php esc_html_e( 'WebMax Accessibility Toolbar is installed — connect your free account to show it on your site', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ); ?>
+				<a class="button button-primary" style="margin-left:8px;background:#6A0DAD;border-color:#6A0DAD;" href="<?php echo esc_url( self::setup_url() ); ?>"><?php esc_html_e( 'Connect Now', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ); ?></a>
+			</p>
+		</div>
+		<?php
+		// Small and self-contained, so it works on any wp-admin page (the plugin's main admin script is not loaded there).
+		$script = "(function(){document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('.webmax-connect-notice .notice-dismiss'):null;if(!b)return;var n=b.closest('.webmax-connect-notice');var d=new FormData();d.append('action','webmax_dismiss_connect_notice');d.append('nonce',n.getAttribute('data-nonce'));if(window.fetch&&window.ajaxurl){fetch(window.ajaxurl,{method:'POST',body:d,credentials:'same-origin'});}});})();";
+		if ( function_exists( 'wp_print_inline_script_tag' ) ) {
+			wp_print_inline_script_tag( $script );
+		}
+	}
+
+	/**
+	 * AJAX: remember (per user) that the connect notice was dismissed.
+	 *
+	 * @since 1.1.0
+	 * @return void
+	 */
+	public function ajax_dismiss_connect_notice() {
+		check_ajax_referer( 'webmax_dismiss_connect_notice', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error(
+				array( 'message' => __( 'Permission denied.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ) ),
+				403
+			);
+		}
+
+		update_user_meta( get_current_user_id(), self::CONNECT_NOTICE_META, 1 );
+		wp_send_json_success();
+	}
+
+	/**
 	 * Register admin styles (only on this plugin's settings page).
 	 *
 	 * @since 1.0.0
@@ -118,12 +247,13 @@ class WebMax_Admin {
 			$this->plugin_name,
 			'webmaxAdmin',
 			array(
-				'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
-				'nonce'       => wp_create_nonce( 'webmax_nonce' ),
-				'settings'    => $public_settings,
-				'siteUrl'     => home_url( '/' ),
-				'isConnected' => WebMax::is_connected(),
-				'i18n'        => array(
+				'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
+				'nonce'        => wp_create_nonce( 'webmax_nonce' ),
+				'settings'     => $public_settings,
+				'siteUrl'      => home_url( '/' ),
+				'isConnected'  => WebMax::is_connected(),
+				'connectedUrl' => self::setup_url( array( 'connected' => 1 ) ),
+				'i18n'         => array(
 					'saving'             => __( 'Saving…', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 					'saved'              => __( 'Settings saved.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 					'saveError'          => __( 'Could not save settings. Please try again.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
@@ -163,7 +293,7 @@ class WebMax_Admin {
 	 */
 	public function add_plugin_admin_menu() {
 		add_menu_page(
-			__( 'WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
+			__( 'WebMax Accessibility Toolbar', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 			__( 'WebMax', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 			'manage_options',
 			'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance',
@@ -174,7 +304,7 @@ class WebMax_Admin {
 
 		add_submenu_page(
 			'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance',
-			__( 'WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
+			__( 'WebMax Accessibility Toolbar', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 			__( 'Accessibility Controls', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 			'manage_options',
 			'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance',
@@ -422,8 +552,10 @@ class WebMax_Admin {
 		$settings     = WebMax::get_settings();
 		$languages    = $this->get_languages();
 		$plans_error  = '';
-		$plans        = $this->get_plans( $plans_error );
 		$is_connected = WebMax::is_connected();
+		// 1.1.0 (Nov 13 plan, bug B5): no call to webmax.co for plans until the owner connects the site.
+		$plans        = $is_connected ? $this->get_plans( $plans_error ) : array();
+		$free_usage   = null;
 		$is_active    = $is_connected;
 		$subscription = null;
 		$dashboard    = null;
@@ -454,6 +586,7 @@ class WebMax_Admin {
 				$dashboard_error = $dashboard_result->get_error_message();
 			} else {
 				$dashboard = self::strip_widget_scores( $dashboard_result );
+				$free_usage = WebMax_Free_Plan::remember_usage( isset( $dashboard['usage'] ) ? $dashboard['usage'] : null );
 			}
 
 			$sub = WebMax_API::get_subscription( $settings['app_id'] );
@@ -464,8 +597,9 @@ class WebMax_Admin {
 				}
 			}
 
-			$init = WebMax_API::get_init_widget( $settings['app_id'] );
-			if ( ! is_wp_error( $init ) && ! empty( $init['success'] ) && ! empty( $init['config'] ) ) {
+			// 1.1.0: status check only; not counted as a page view on webmax.co.
+			$init = WebMax_API::get_init_widget( $settings['app_id'], true );
+			if ( ! is_wp_error( $init ) && ! empty( $init['success'] ) && ( ! empty( $init['check'] ) || ! empty( $init['config'] ) ) ) {
 				$is_active = true;
 			} elseif ( ! is_wp_error( $init ) ) {
 				$is_active = false;
@@ -627,6 +761,9 @@ class WebMax_Admin {
 		$settings['account_domain']   = isset( $result['site']['domain'] ) ? sanitize_text_field( $result['site']['domain'] ) : '';
 		update_option( 'webmax_settings', $settings );
 		$this->clear_init_cache( $settings['app_id'] );
+
+		// 1.1.0: the "connect your free account" notice is done; forget every user's dismissal.
+		delete_metadata( 'user', 0, self::CONNECT_NOTICE_META, '', true );
 
 		// Pull appearance from initWidget so WP matches the live embed + dashboard.
 		$from_init = WebMax_API::fetch_settings_from_init_widget( $settings['app_id'] );

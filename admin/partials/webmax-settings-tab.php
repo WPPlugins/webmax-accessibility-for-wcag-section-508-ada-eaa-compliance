@@ -182,4 +182,17 @@ $webmax_header_content = isset( $settings['header_content'] ) && '' !== $setting
 			</div>
 		</div>
 	</div>
+
+	<div class="webmax-card webmax-powered-by-card">
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="webmax_save_powered_by" />
+			<?php wp_nonce_field( 'webmax_save_powered_by' ); ?>
+			<label for="webmax_powered_by">
+				<input type="checkbox" id="webmax_powered_by" name="webmax_powered_by" value="1" <?php checked( WebMax_Free_Plan::powered_by_enabled() ); ?> />
+				<?php esc_html_e( "Show a small 'Powered by WebMax' link under the toolbar.", 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ); ?>
+			</label>
+			<p class="description"><?php esc_html_e( 'Off unless you turn it on.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ); ?></p>
+			<?php submit_button( __( 'Save', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ), 'secondary', 'submit', false ); ?>
+		</form>
+	</div>
 </div>

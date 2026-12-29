@@ -1757,3 +1757,11 @@ body.ac-text-to-voice .text-to-voice-labels{
 .ac-squarespace .ac-features__inner{
     width: auto !important;
 }
+/* 1.1.0: keep the toolbar's own box sizing on themes that don't set border-box globally
+   (e.g. Twenty Twenty-Five). Without this the panel content overflowed and the close button was cut off. */
+#ac-wrapper,
+#ac-wrapper *,
+#ac-wrapper *::before,
+#ac-wrapper *::after {
+    box-sizing: border-box;
+}
