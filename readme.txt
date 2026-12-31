@@ -4,7 +4,7 @@ Tags: accessibility, accessibility-toolbar, toolbar, ada, wcag
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Want a first look at your site? WebMax's own free scanner at https://webmax.co/a
 
 This is the official WordPress plugin from WebMax (webmax.co).
 
-[youtube https://www.youtube.com/watch?v=hl9keGn35D0]
+[youtube https://www.youtube.com/watch?v=UCGsNswk8DM]
 
 **What this plugin does**
 
@@ -31,6 +31,8 @@ This is the official WordPress plugin from WebMax (webmax.co).
 * Shows your plan, your page views used this month, and lets you start checkout on WebMax
 * Displays an accessibility statement generated for your site
 * Includes a dashboard with plan and usage status, plus automated check results for your home page (scanned with the widget turned off). Some issues can only be found by a manual review.
+
+You can turn on one-click changes for six common issues: a missing page language, icon-only buttons and links with no name, vague "Read more" links, images with no alt text, low-contrast text set in inline styles, and a missing keyboard focus outline. Alt text is copied from text already on the page (a figure caption, link label, or image title), so please check it. If a change can't tell what an item is for, it leaves that item alone. Each one starts off. You can preview a change, switch it off, and see a change log. Nothing stored on your site is edited; the changes are added as each page is sent. These changes don't replace a person reviewing and fixing your site.
 
 **External service**
 
@@ -48,6 +50,8 @@ Nothing is sent to WebMax before you connect your account: the plugin does not l
 The plugin does not add promotional “Powered by” credits or external marketing links on the public site unless you turn on the optional “Powered by WebMax” link yourself (Settings; off by default).
 
 The free scanner at https://webmax.co/audit is WebMax's own page. This plugin does not load or call that scanner by itself; the link above is for a check you can run in your browser.
+
+One-click changes run on your site. They do not call WebMax's servers. The preview button loads your own home page once.
 
 * Terms of Service: https://webmax.co/pages/term-and-conditions
 * Privacy Policy: https://webmax.co/pages/privacy-and-cookies-policy
@@ -141,6 +145,20 @@ Third-party libraries bundled in `public/js/main.js` (@popperjs/core, axios) are
 
 == Changelog ==
 
+= 1.3.0 =
+* Adds One-click changes (all six start switched off, with a home-page preview, undo by switching off, and a change log):
+  * Page language when <html> has no lang attribute
+  * Names for icon-only buttons and links when their purpose is clear
+  * Clearer names for vague "Read more" / "Learn more" / "Click here" links
+  * Alt text copied from text already on the page (figure caption, link label, or image title) for images with no alt attribute; please check it
+  * Contrast adjustments for low-contrast text where both text and background colors are set in inline styles
+  * Keyboard focus outline style for Tab navigation, without changing layout or overriding existing focus styles
+* Nothing stored on your site is edited; changes are added as each page is sent. Common page caches are cleared when switches are saved.
+* These changes help with some common issues. They don't replace fixing your site.
+* Adds a "Get started in 3 steps" box to the Dashboard tab: create your free account, customize the toolbar, view your site. It can be hidden once all three steps are done.
+* Adds a dismissible notice on the plugin's settings page after a connected site has used the plugin for 14 days, asking if the administrator would leave an honest WordPress.org review. The notice can be dismissed or snoozed and does not change plugin features.
+* Updates the Plan & Subscription tab to match webmax.co/pricing-plans: removes the retired Trial Plan / Start Trial card, adds the "Two months free" yearly billing note, and adds a Compare features table.
+
 = 1.1.0 =
 * One-step Free setup: activating the plugin opens a setup screen where you enter an email and password to turn the toolbar on.
 * Free plan: the full toolbar for one site, up to 1,000 page views a month, no card needed. The dashboard shows your page views used this month, with a calm notice at about 80% and at 100% (dismissible for the month).
@@ -168,6 +186,9 @@ Third-party libraries bundled in `public/js/main.js` (@popperjs/core, axios) are
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Adds six optional One-click changes (all six start switched off, with a preview, undo, and change log). They don't replace fixing your site. Also updates the Plan & Subscription tab to match webmax.co/pricing-plans.
 
 = 1.1.0 =
 Adds one-step Free setup and a Free plan (1,000 page views a month). Status checks no longer count as page views.

@@ -239,6 +239,15 @@ class WebMax_Admin {
 			true
 		);
 
+		// 1.2.0: review notice + Getting Started box (no dependencies).
+		wp_enqueue_script(
+			$this->plugin_name . '-notices',
+			WEBMAX_PLUGIN_URL . 'admin/js/webmax-notices.js',
+			array(),
+			$this->asset_version( 'admin/js/webmax-notices.js' ),
+			true
+		);
+
 		$settings = WebMax::get_settings();
 		$public_settings = $settings;
 		unset( $public_settings['account_token'], $public_settings['account_user_id'] );
@@ -512,8 +521,8 @@ class WebMax_Admin {
 					'name'          => isset( $plan['name'] ) ? $plan['name'] : __( 'Plan', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 					'visits'        => $limit > 0
 						? sprintf(
-							/* translators: %s: formatted visit count */
-							__( '%s requests / month', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
+							/* translators: %s: formatted page view count */
+							__( '%s page views / month', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 							number_format_i18n( $limit )
 						)
 						: '',
@@ -522,9 +531,7 @@ class WebMax_Admin {
 					'price'         => '',
 					'features'      => isset( $plan['features'] ) && is_array( $plan['features'] ) ? $plan['features'] : array(),
 					'allow_trial'   => ! empty( $plan['allow_trial'] ),
-					'cta'           => ! empty( $plan['allow_trial'] )
-						? __( 'Start Trial', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' )
-						: __( 'Get This Plan', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
+					'cta'           => __( 'Get This Plan', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ),
 					'slug'          => $id,
 					'contact'       => false,
 				);
@@ -658,6 +665,11 @@ class WebMax_Admin {
 
 		update_option( 'webmax_settings', $sanitized );
 		$this->clear_init_cache( isset( $sanitized['app_id'] ) ? $sanitized['app_id'] : '' );
+
+		// 1.2.0: Getting Started step 2 is done once toolbar settings are saved.
+		if ( class_exists( 'WebMax_Getting_Started' ) ) {
+			WebMax_Getting_Started::mark_customized();
+		}
 
 		wp_send_json_success(
 			array(

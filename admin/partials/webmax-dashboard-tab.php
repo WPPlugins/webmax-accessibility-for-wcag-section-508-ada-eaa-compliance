@@ -40,6 +40,8 @@ $webmax_used         = isset( $webmax_usage['used'] ) ? absint( $webmax_usage['u
 $webmax_percent_used = isset( $webmax_usage['percent_used'] ) ? min( 100, max( 0, (float) $webmax_usage['percent_used'] ) ) : 0;
 ?>
 <div class="webmax-dashboard">
+	<?php include WEBMAX_PLUGIN_DIR . 'admin/partials/webmax-getting-started.php'; ?>
+
 	<?php if ( ! $is_connected ) : ?>
 		<div class="notice notice-info inline">
 			<p><?php esc_html_e( 'Connect your WebMax account under Plan & Subscription to view status, usage, and an automated check score.', 'webmax-accessibility-for-wcag-section-508-ada-eaa-compliance' ); ?></p>

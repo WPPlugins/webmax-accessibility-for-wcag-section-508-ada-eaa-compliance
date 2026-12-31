@@ -804,10 +804,6 @@
 	cursor: pointer;
 }
 
-.webmax-setup-note {
-	margin-top: 16px;
-}
-
 .webmax-plain-line {
 	margin: 8px 0 0;
 	font-size: 13px;
@@ -853,3 +849,64 @@
 	outline: 3px solid #fff;
 	outline-offset: 2px;
 }
+
+
+/* 1.2.0: Get started in 3 steps */
+.webmax-getting-started { margin-bottom: 20px; border-left: 4px solid #6A0DAD; }
+.webmax-getting-started h2 { margin-top: 0; }
+.webmax-gs-progress { width: 100%; max-width: 320px; height: 10px; accent-color: #6A0DAD; }
+.webmax-gs-steps { list-style: none; margin: 12px 0 0; padding: 0; }
+.webmax-gs-step { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; }
+.webmax-gs-step .description { margin: 2px 0 6px; }
+.webmax-gs-mark { color: #50575e; margin-top: 2px; }
+.webmax-gs-step.is-done .webmax-gs-mark { color: #6A0DAD; }
+.webmax-gs-complete { font-weight: 600; }
+.webmax-gs-complete .button { margin-left: 8px; }
+.webmax-review-notice-actions .button,
+.webmax-review-notice-actions .button-link { margin-right: 8px; }
+
+/* Hub ID 712: Plan & Subscription tab matched to live webmax.co/pricing-plans (Hub ID 711) */
+.wm-wp-plans712 { margin-top: 20px; }
+.wm-wp-billing-wrap { margin: 12px 0 20px; }
+.wm-wp-toggle { display: inline-flex; align-items: center; gap: 4px; background: #f9fafb; border: 1px solid #d1d5db; border-radius: 999px; padding: 4px; }
+.wm-wp-toggle-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: #374151; font-weight: 600; font-size: 13px; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.wm-wp-toggle-btn[aria-pressed="true"] { background: #6a0dad; color: #ffffff; }
+.wm-wp-toggle-pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #e8f5f5; color: #005f5f; }
+.wm-wp-toggle-btn[aria-pressed="true"] .wm-wp-toggle-pill { background: #ffd700; color: #111827; }
+.wm-wp-billing-note { margin: 8px 0 0; font-size: 13px; color: #4b5563; }
+.wm-wp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.wm-wp-card { display: flex; flex-direction: column; border: 1px solid #d1d5db; border-radius: 12px; padding: 18px 16px; background: #ffffff; margin: 0; }
+.wm-wp-card--featured { border: 2px solid #6a0dad; background: linear-gradient(180deg, #f7edff 0%, #ffffff 100px); }
+.wm-wp-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 26px; }
+.wm-wp-card-top h3 { margin: 0; font-size: 18px; color: #111827; }
+.wm-wp-badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.wm-wp-badge--popular { background: #6a0dad; color: #ffffff; }
+.wm-wp-badge--hands-on { background: #e8f5f5; color: #005f5f; border: 1px solid #b5dfdf; }
+.wm-wp-who { margin: 6px 0 12px; font-size: 13px; color: #374151; min-height: 36px; }
+.wm-wp-price-box { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid #e5e7eb; }
+.wm-wp-price { margin: 0; }
+.wm-wp-price-amount { font-size: 28px; font-weight: 800; color: #111827; }
+.wm-wp-price-period { font-size: 14px; font-weight: 600; color: #4b5563; }
+.wm-wp-price-sub { margin: 4px 0 0; font-size: 12px; color: #4b5563; }
+.wm-wp-views { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: #111827; }
+.wm-wp-cta-group { margin-bottom: 12px; min-height: 36px; }
+.wm-wp-cta-group .button { width: 100%; text-align: center; justify-content: center; }
+.wm-wp-btn-primary.button-primary { background: #6a0dad; border-color: #6a0dad; }
+.wm-wp-btn-primary.button-primary:hover { background: #4f0882; border-color: #4f0882; }
+.wm-wp-current-badge { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 34px; border-radius: 6px; background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; font-weight: 700; font-size: 13px; }
+.wm-wp-lead { margin: 0 0 8px; font-size: 13px; color: #111827; }
+.wm-wp-bullets { margin: 0; padding: 0; list-style: none; font-size: 13px; color: #374151; }
+.wm-wp-bullets li { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 6px; }
+.wm-wp-bullets .dashicons-yes { color: #005f5f; flex: 0 0 18px; margin-top: 1px; }
+.wm-wp-compare { margin-top: 28px; }
+.wm-wp-compare-intro { margin: 0 0 12px; font-size: 13px; color: #374151; max-width: 78ch; }
+.wm-wp-table-wrap { width: 100%; overflow-x: auto; border: 1px solid #d1d5db; border-radius: 10px; background: #ffffff; }
+.wm-wp-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 13px; text-align: left; }
+.wm-wp-table th, .wm-wp-table td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+.wm-wp-table thead th { background: #f9fafb; font-weight: 700; color: #111827; }
+.wm-wp-table thead th.wm-wp-col-featured { background: #f7edff; color: #4f0882; }
+.wm-wp-table td.wm-wp-col-featured { background: #fcf8ff; }
+.wm-wp-table tr.wm-wp-cat th { background: #f3f4f6; font-weight: 700; color: #111827; }
+.wm-wp-footnote { margin: 12px 0 0; font-size: 13px; color: #374151; }
+@media (max-width: 1180px) { .wm-wp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .wm-wp-grid { grid-template-columns: 1fr; } .wm-wp-who { min-height: 0; } }

@@ -131,6 +131,18 @@ class WebMax {
 		$plugin_free = new WebMax_Free_Plan();
 		$plugin_free->register_hooks();
 
+		// WordPress.org review notice and Getting Started box (1.2.0, admin only).
+		if ( is_admin() ) {
+			$review_notice = new WebMax_Review_Notice();
+			$review_notice->register_hooks();
+
+			$getting_started = new WebMax_Getting_Started();
+			$getting_started->register_hooks();
+		}
+
+		$plugin_fixes = new WebMax_Fixes();
+		$plugin_fixes->register_hooks();
+
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
 	}

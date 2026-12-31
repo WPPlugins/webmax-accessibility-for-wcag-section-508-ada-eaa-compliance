@@ -2,26 +2,21 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA 1.0.1\n"
+"Project-Id-Version: WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/webmax-accessibility-for-wcag-section-508-ada-eaa-compliance\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-10T18:35:33+00:00\n"
+"POT-Creation-Date: 2026-12-28T14:43:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"X-Generator: WebMax POT Generator (1.3.0)\n"
 "X-Domain: webmax-accessibility-for-wcag-section-508-ada-eaa-compliance\n"
 
 #. Plugin Name of the plugin
 #: webmax-accessibility-for-wcag-section-508-ada-eaa-compliance.php
-#: admin/class-webmax-admin.php:166
-#: admin/class-webmax-admin.php:177
 msgid "WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA"
-msgstr ""
-
-msgid "WebMax Accessibility Toolbar"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -36,8 +31,6 @@ msgstr ""
 
 #. Author of the plugin
 #: webmax-accessibility-for-wcag-section-508-ada-eaa-compliance.php
-#: admin/class-webmax-admin.php:167
-#: admin/partials/webmax-settings-tab.php:175
 msgid "WebMax"
 msgstr ""
 
@@ -46,349 +39,514 @@ msgstr ""
 msgid "https://webmax.co/"
 msgstr ""
 
-#: admin/class-webmax-admin.php:127
+#: admin/class-webmax-admin.php:148
+msgid "WebMax Accessibility Toolbar is installed — connect your free account to show it on your site"
+msgstr ""
+
+#: admin/class-webmax-admin.php:149
+msgid "Connect Now"
+msgstr ""
+
+#: admin/class-webmax-admin.php:171
+#: admin/class-webmax-admin.php:637
+#: admin/class-webmax-admin.php:693
+#: admin/class-webmax-admin.php:733
+#: admin/class-webmax-admin.php:807
+#: admin/class-webmax-admin.php:842
+#: admin/class-webmax-admin.php:908
+#: admin/class-webmax-admin.php:954
+#: admin/class-webmax-admin.php:1017
+#: admin/class-webmax-admin.php:1054
+#: includes/class-webmax-getting-started.php:213
+#: includes/class-webmax-getting-started.php:215
+#: includes/class-webmax-review-notice.php:297
+#: includes/class-webmax-review-notice.php:299
+msgid "Permission denied."
+msgstr ""
+
+#: admin/class-webmax-admin.php:266
 msgid "Saving…"
 msgstr ""
 
-#: admin/class-webmax-admin.php:128
-#: admin/class-webmax-admin.php:530
+#: admin/class-webmax-admin.php:267
+#: admin/class-webmax-admin.php:676
 msgid "Settings saved."
 msgstr ""
 
-#: admin/class-webmax-admin.php:129
+#: admin/class-webmax-admin.php:268
 msgid "Could not save settings. Please try again."
 msgstr ""
 
-#: admin/class-webmax-admin.php:130
+#: admin/class-webmax-admin.php:269
 msgid "Connecting…"
 msgstr ""
 
-#: admin/class-webmax-admin.php:131
-#: admin/class-webmax-admin.php:640
+#: admin/class-webmax-admin.php:270
+#: admin/class-webmax-admin.php:789
 msgid "Account connected."
 msgstr ""
 
-#: admin/class-webmax-admin.php:132
+#: admin/class-webmax-admin.php:271
 msgid "Could not connect account. Please check your credentials."
 msgstr ""
 
-#: admin/class-webmax-admin.php:133
+#: admin/class-webmax-admin.php:272
 msgid "Disconnecting…"
 msgstr ""
 
-#: admin/class-webmax-admin.php:134
-#: admin/class-webmax-admin.php:678
+#: admin/class-webmax-admin.php:273
+#: admin/class-webmax-admin.php:827
 msgid "Account disconnected."
 msgstr ""
 
-#: admin/class-webmax-admin.php:135
+#: admin/class-webmax-admin.php:274
 msgid "Could not disconnect account."
 msgstr ""
 
-#: admin/class-webmax-admin.php:136
+#: admin/class-webmax-admin.php:275
 #: admin/partials/webmax-statement-tab.php:37
 msgid "Loading statement…"
 msgstr ""
 
-#: admin/class-webmax-admin.php:137
+#: admin/class-webmax-admin.php:276
 msgid "Could not load accessibility statement."
 msgstr ""
 
-#: admin/class-webmax-admin.php:138
+#: admin/class-webmax-admin.php:277
 msgid "Are you sure you want to disconnect your account? The widget will stop loading on your site."
 msgstr ""
 
-#: admin/class-webmax-admin.php:139
+#: admin/class-webmax-admin.php:278
 msgid "Could not start checkout. Please try again."
 msgstr ""
 
-#: admin/class-webmax-admin.php:140
+#: admin/class-webmax-admin.php:279
 msgid "Could not open billing portal. Please try again."
 msgstr ""
 
-#: admin/class-webmax-admin.php:141
+#: admin/class-webmax-admin.php:280
 msgid "Redirecting to WebMax payment…"
 msgstr ""
 
-#: admin/class-webmax-admin.php:142
+#: admin/class-webmax-admin.php:281
 msgid "Opening WebMax billing…"
 msgstr ""
 
-#: admin/class-webmax-admin.php:143
+#: admin/class-webmax-admin.php:282
 msgid "Refreshing subscription…"
 msgstr ""
 
-#: admin/class-webmax-admin.php:144
+#: admin/class-webmax-admin.php:283
 msgid "Loading settings from WebMax…"
 msgstr ""
 
-#: admin/class-webmax-admin.php:145
+#: admin/class-webmax-admin.php:284
 msgid "Connect your account under Plan & Subscription to sync settings with WebMax."
 msgstr ""
 
-#: admin/class-webmax-admin.php:146
+#: admin/class-webmax-admin.php:285
 msgid "This plan is missing an ID. Reload the page and try again."
 msgstr ""
 
-#: admin/class-webmax-admin.php:147
+#: admin/class-webmax-admin.php:286
 msgid "Running the automated check. This may take a few minutes…"
 msgstr ""
 
-#: admin/class-webmax-admin.php:148
-#: admin/class-webmax-admin.php:888
+#: admin/class-webmax-admin.php:287
+#: admin/class-webmax-admin.php:1037
 msgid "Automated check completed."
 msgstr ""
 
-#. translators: %s: date and time of the last automated check
-#: admin/class-webmax-admin.php:150
-#: admin/partials/webmax-dashboard-tab.php:122
-#, php-format
+#: admin/class-webmax-admin.php:289
+#: admin/partials/webmax-dashboard-tab.php:127
 msgid "Last checked: %s"
 msgstr ""
 
-#: admin/class-webmax-admin.php:151
-#: admin/partials/webmax-dashboard-tab.php:97
+#: admin/class-webmax-admin.php:290
+#: admin/partials/webmax-dashboard-tab.php:102
 msgid "Run check again"
 msgstr ""
 
-#: admin/class-webmax-admin.php:152
+#: admin/class-webmax-admin.php:291
 msgid "Could not complete the automated check."
 msgstr ""
 
-#: admin/class-webmax-admin.php:178
+#: admin/class-webmax-admin.php:305
+#: admin/class-webmax-admin.php:316
+#: admin/partials/webmax-admin-display.php:31
+msgid "WebMax Accessibility Toolbar"
+msgstr ""
+
+#: admin/class-webmax-admin.php:306
+#: admin/partials/webmax-settings-tab.php:175
+msgid "WebMax"
+msgstr ""
+
+#: admin/class-webmax-admin.php:317
 msgid "Accessibility Controls"
 msgstr ""
 
-#: admin/class-webmax-admin.php:331
+#: admin/class-webmax-admin.php:470
 msgid "English"
 msgstr ""
 
-#: admin/class-webmax-admin.php:332
+#: admin/class-webmax-admin.php:471
 msgid "Spanish"
 msgstr ""
 
-#: admin/class-webmax-admin.php:333
+#: admin/class-webmax-admin.php:472
 msgid "French"
 msgstr ""
 
-#: admin/class-webmax-admin.php:334
+#: admin/class-webmax-admin.php:473
 msgid "German"
 msgstr ""
 
-#: admin/class-webmax-admin.php:335
+#: admin/class-webmax-admin.php:474
 msgid "Italian"
 msgstr ""
 
-#: admin/class-webmax-admin.php:336
+#: admin/class-webmax-admin.php:475
 msgid "Portuguese"
 msgstr ""
 
-#: admin/class-webmax-admin.php:337
+#: admin/class-webmax-admin.php:476
 msgid "Dutch"
 msgstr ""
 
-#: admin/class-webmax-admin.php:338
+#: admin/class-webmax-admin.php:477
 msgid "Polish"
 msgstr ""
 
-#: admin/class-webmax-admin.php:339
+#: admin/class-webmax-admin.php:478
 msgid "Russian"
 msgstr ""
 
-#: admin/class-webmax-admin.php:340
+#: admin/class-webmax-admin.php:479
 msgid "Chinese (Simplified)"
 msgstr ""
 
-#: admin/class-webmax-admin.php:341
+#: admin/class-webmax-admin.php:480
 msgid "Japanese"
 msgstr ""
 
-#: admin/class-webmax-admin.php:342
+#: admin/class-webmax-admin.php:481
 msgid "Korean"
 msgstr ""
 
-#: admin/class-webmax-admin.php:343
+#: admin/class-webmax-admin.php:482
 msgid "Arabic"
 msgstr ""
 
-#: admin/class-webmax-admin.php:344
+#: admin/class-webmax-admin.php:483
 msgid "Hebrew"
 msgstr ""
 
-#: admin/class-webmax-admin.php:345
+#: admin/class-webmax-admin.php:484
 msgid "Swedish"
 msgstr ""
 
-#: admin/class-webmax-admin.php:346
+#: admin/class-webmax-admin.php:485
 msgid "Danish"
 msgstr ""
 
-#: admin/class-webmax-admin.php:347
+#: admin/class-webmax-admin.php:486
 msgid "Finnish"
 msgstr ""
 
-#: admin/class-webmax-admin.php:348
+#: admin/class-webmax-admin.php:487
 msgid "Norwegian"
 msgstr ""
 
-#: admin/class-webmax-admin.php:382
+#: admin/class-webmax-admin.php:521
 msgid "Plan"
 msgstr ""
 
-#. translators: %s: formatted visit count
-#: admin/class-webmax-admin.php:386
-#, php-format
-msgid "%s requests / month"
+#: admin/class-webmax-admin.php:525
+msgid "%s page views / month"
 msgstr ""
 
-#: admin/class-webmax-admin.php:396
-msgid "Start Trial"
-msgstr ""
-
-#: admin/class-webmax-admin.php:397
+#: admin/class-webmax-admin.php:534
 msgid "Get This Plan"
 msgstr ""
 
-#: admin/class-webmax-admin.php:496
-#: admin/class-webmax-admin.php:547
-#: admin/class-webmax-admin.php:587
-#: admin/class-webmax-admin.php:658
-#: admin/class-webmax-admin.php:693
-#: admin/class-webmax-admin.php:759
-#: admin/class-webmax-admin.php:805
-#: admin/class-webmax-admin.php:868
-#: admin/class-webmax-admin.php:905
-msgid "Permission denied."
-msgstr ""
-
-#: admin/class-webmax-admin.php:554
 #: admin/class-webmax-admin.php:700
-#: admin/class-webmax-admin.php:766
-#: admin/class-webmax-admin.php:812
-#: admin/class-webmax-admin.php:875
-#: admin/class-webmax-admin.php:914
+#: admin/class-webmax-admin.php:849
+#: admin/class-webmax-admin.php:915
+#: admin/class-webmax-admin.php:961
+#: admin/class-webmax-admin.php:1024
+#: admin/class-webmax-admin.php:1063
 msgid "Please connect your account first."
 msgstr ""
 
-#: admin/class-webmax-admin.php:570
+#: admin/class-webmax-admin.php:716
 msgid "Settings loaded from WebMax."
 msgstr ""
 
-#: admin/class-webmax-admin.php:598
+#: admin/class-webmax-admin.php:744
 msgid "Email and password are required."
 msgstr ""
 
-#: admin/class-webmax-admin.php:604
+#: admin/class-webmax-admin.php:750
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: admin/class-webmax-admin.php:618
+#: admin/class-webmax-admin.php:764
 msgid "Invalid credentials or API error."
 msgstr ""
 
-#: admin/class-webmax-admin.php:710
+#: admin/class-webmax-admin.php:859
 msgid "Please choose a plan."
 msgstr ""
 
-#: admin/class-webmax-admin.php:733
+#: admin/class-webmax-admin.php:882
 msgid "Payment URL was not returned."
 msgstr ""
 
-#: admin/class-webmax-admin.php:783
+#: admin/class-webmax-admin.php:932
 msgid "Portal URL was not returned."
 msgstr ""
 
-#: admin/class-webmax-admin.php:828
+#: admin/class-webmax-admin.php:977
 msgid "Subscription updated."
 msgstr ""
 
-#: admin/class-webmax-admin.php:928
+#: admin/class-webmax-admin.php:1077
 msgid "Statement content was empty."
 msgstr ""
 
-#: admin/partials/webmax-admin-display.php:40
+#: admin/partials/webmax-admin-display.php:43
 msgid "Toolbar is on"
 msgstr ""
 
-#: admin/partials/webmax-admin-display.php:41
+#: admin/partials/webmax-admin-display.php:44
 msgid "Toolbar is off"
 msgstr ""
 
-#: admin/partials/webmax-admin-display.php:47
+#: admin/partials/webmax-admin-display.php:50
 msgid "Settings tabs"
 msgstr ""
 
-#: admin/partials/webmax-admin-display.php:54
+#: admin/partials/webmax-admin-display.php:57
 msgid "Dashboard"
 msgstr ""
 
-#: admin/partials/webmax-admin-display.php:62
+#: admin/partials/webmax-admin-display.php:65
+#: admin/partials/webmax-getting-started.php:30
 msgid "Customize Toolbar"
 msgstr ""
 
-#: admin/partials/webmax-admin-display.php:70
+#: admin/partials/webmax-admin-display.php:73
 msgid "Plan & Subscription"
 msgstr ""
 
-#: admin/partials/webmax-admin-display.php:78
+#: admin/partials/webmax-admin-display.php:81
 #: admin/partials/webmax-statement-tab.php:19
 msgid "Accessibility Statement"
 msgstr ""
 
-#: admin/partials/webmax-dashboard-tab.php:45
+#: admin/partials/webmax-dashboard-tab.php:47
 msgid "Connect your WebMax account under Plan & Subscription to view status, usage, and an automated check score."
 msgstr ""
 
-#: admin/partials/webmax-dashboard-tab.php:55
+#: admin/partials/webmax-dashboard-tab.php:57
 msgid "Current Status"
 msgstr ""
 
-#: admin/partials/webmax-dashboard-tab.php:60
+#: admin/partials/webmax-dashboard-tab.php:62
 msgid "No active plan"
 msgstr ""
 
-#: admin/partials/webmax-dashboard-tab.php:66
+#: admin/partials/webmax-dashboard-tab.php:68
 msgid "Trial Limit"
 msgstr ""
 
-#: admin/partials/webmax-dashboard-tab.php:66
+#: admin/partials/webmax-dashboard-tab.php:68
 msgid "Monthly Limit"
 msgstr ""
 
-#: admin/partials/webmax-dashboard-tab.php:72
+#: admin/partials/webmax-dashboard-tab.php:74
 msgid "Usage"
 msgstr ""
 
-#. translators: %s: number of used page views
-#: admin/partials/webmax-dashboard-tab.php:80
-#, php-format
+#: admin/partials/webmax-dashboard-tab.php:85
 msgid "%s used"
 msgstr ""
 
-#: admin/partials/webmax-dashboard-tab.php:93
+#: admin/partials/webmax-dashboard-tab.php:98
 msgid "Automated check score (this page only)"
 msgstr ""
 
-#: admin/partials/webmax-dashboard-tab.php:94
+#: admin/partials/webmax-dashboard-tab.php:99
 msgid "Some issues can only be found by a manual review."
 msgstr ""
 
-#: admin/partials/webmax-dashboard-tab.php:97
+#: admin/partials/webmax-dashboard-tab.php:102
 msgid "Run automated check"
 msgstr ""
 
-#. translators: %s: URL of the page that was checked
-#: admin/partials/webmax-dashboard-tab.php:111
-#, php-format
+#: admin/partials/webmax-dashboard-tab.php:116
 msgid "Page checked: %s (your home page, scanned with the WebMax widget turned off)"
 msgstr ""
 
-#: admin/partials/webmax-dashboard-tab.php:127
+#: admin/partials/webmax-dashboard-tab.php:132
 msgid "No automated check has been run yet."
 msgstr ""
 
-#: admin/partials/webmax-dashboard-tab.php:132
+#: admin/partials/webmax-dashboard-tab.php:137
 msgid "This score comes from an automated scan of one page. It is not a compliance certification, and a high score does not mean the site is fully accessible."
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:21
+#: includes/class-webmax-fixes.php:308
+msgid "WebMax one-click changes"
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:23
+msgid "WebMax can make six changes to your pages. Each one helps with a common issue. They don't replace fixing your site. All six start switched off."
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:26
+msgid "Nothing stored on your site is edited. The changes are added to each page as it is sent, so switching one off puts your pages back as they were. If your site uses a page cache, clear it to see the change right away."
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:30
+msgid "Saved."
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:32
+msgid "Change log cleared."
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:35
+msgid "Preview"
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:36
+msgid "Preview loads your home page once, from your own site, and lists what WebMax would change. Nothing is changed by a preview."
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:40
+msgid "Preview on my home page"
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:44
+msgid "Preview result"
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:46
+msgid "The preview could not load your home page. Nothing was changed."
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:57
+msgid "What"
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:58
+msgid "Now"
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:59
+#: admin/partials/webmax-fixes-page.php:113
+msgid "After"
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:73
+msgid "Left alone (WebMax was not sure)"
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:84
+msgid "Switches"
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:89
+msgid "Turn changes on or off"
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:100
+msgid "Save changes"
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:103
+msgid "Change log"
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:105
+msgid "Nothing yet. Each change WebMax makes to a page is listed here (up to the last 200)."
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:109
+msgid "When"
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:110
+msgid "Change"
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:111
+msgid "Page"
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:112
+msgid "Before"
+msgstr ""
+
+#: admin/partials/webmax-fixes-page.php:130
+msgid "Clear change log"
+msgstr ""
+
+#: admin/partials/webmax-getting-started.php:20
+msgid "Create your free account"
+msgstr ""
+
+#: admin/partials/webmax-getting-started.php:21
+msgid "Enter an email and password on the Plan & Subscription tab to turn the toolbar on."
+msgstr ""
+
+#: admin/partials/webmax-getting-started.php:23
+msgid "Create free account"
+msgstr ""
+
+#: admin/partials/webmax-getting-started.php:27
+msgid "Customize the toolbar"
+msgstr ""
+
+#: admin/partials/webmax-getting-started.php:28
+msgid "Pick colors, position and language on the Customize Toolbar tab, then save."
+msgstr ""
+
+#: admin/partials/webmax-getting-started.php:34
+#: admin/partials/webmax-getting-started.php:37
+#: admin/partials/webmax-subscription-tab.php:187
+msgid "View your site"
+msgstr ""
+
+#: admin/partials/webmax-getting-started.php:35
+msgid "Open your site and look for the WebMax Accessibility Toolbar button."
+msgstr ""
+
+#: admin/partials/webmax-getting-started.php:45
+msgid "Get started in 3 steps"
+msgstr ""
+
+#: admin/partials/webmax-getting-started.php:51
+msgid "%1$d of %2$d steps done"
+msgstr ""
+
+#: admin/partials/webmax-getting-started.php:68
+msgid "(done)"
+msgstr ""
+
+#: admin/partials/webmax-getting-started.php:68
+msgid "(not done yet)"
+msgstr ""
+
+#: admin/partials/webmax-getting-started.php:81
+msgid "All set. The WebMax Accessibility Toolbar is on your site."
+msgstr ""
+
+#: admin/partials/webmax-getting-started.php:82
+msgid "Hide this box"
 msgstr ""
 
 #: admin/partials/webmax-settings-tab.php:26
@@ -478,6 +636,7 @@ msgid "Trigger Vertical Offset"
 msgstr ""
 
 #: admin/partials/webmax-settings-tab.php:149
+#: admin/partials/webmax-settings-tab.php:195
 msgid "Save"
 msgstr ""
 
@@ -489,6 +648,14 @@ msgstr ""
 msgid "Accessibility controls"
 msgstr ""
 
+#: admin/partials/webmax-settings-tab.php:192
+msgid "Show a small 'Powered by WebMax' link under the toolbar."
+msgstr ""
+
+#: admin/partials/webmax-settings-tab.php:194
+msgid "Off unless you turn it on."
+msgstr ""
+
 #: admin/partials/webmax-statement-tab.php:23
 msgid "Print"
 msgstr ""
@@ -497,117 +664,144 @@ msgstr ""
 msgid "Connect your account in the Plan & Subscription tab to view and print your accessibility statement."
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:24
+#: admin/partials/webmax-subscription-tab.php:169
 msgid "Payment completed. Click Refresh Status if your plan does not update right away."
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:28
+#: admin/partials/webmax-subscription-tab.php:173
 msgid "Checkout was cancelled. No changes were made."
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:33
+#: admin/partials/webmax-subscription-tab.php:184
+msgid "Your toolbar is live"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:185
+#: admin/partials/webmax-subscription-tab.php:441
+msgid "It helps visitors. It doesn't replace fixing your site."
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:193
 msgid "Account"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:40
+#: admin/partials/webmax-subscription-tab.php:199
 msgid "Connected as"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:47
+#: admin/partials/webmax-subscription-tab.php:206
 msgid "Site app ID:"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:55
+#: admin/partials/webmax-subscription-tab.php:214
 msgid "Domain:"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:64
+#: admin/partials/webmax-subscription-tab.php:223
 msgid "Subscription"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:70
+#: admin/partials/webmax-subscription-tab.php:227
 msgid "None"
 msgstr ""
 
-#. translators: %s: expiry date
-#: admin/partials/webmax-subscription-tab.php:78
-#, php-format
+#: admin/partials/webmax-subscription-tab.php:235
 msgid "Expires: %s"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:86
+#: admin/partials/webmax-subscription-tab.php:243
 msgid "You have an unpaid order. Choose a plan again or complete payment on WebMax."
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:94
+#: admin/partials/webmax-subscription-tab.php:255
 msgid "Manage on WebMax"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:97
+#: admin/partials/webmax-subscription-tab.php:258
 msgid "Refresh Status"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:100
+#: admin/partials/webmax-subscription-tab.php:261
 msgid "Disconnect Account"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:106
-msgid "Connect your WebMax account to sync settings, activate the widget, and purchase a plan. Passwords are sent securely to WebMax and are never stored in WordPress."
+#: admin/partials/webmax-subscription-tab.php:269
+msgid "Turn on your Free WebMax Accessibility Toolbar (1,000 page views/month, no card)"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:113
+#: admin/partials/webmax-subscription-tab.php:276
+#: includes/class-webmax-fixes.php:118
 msgid "Email"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:123
+#: admin/partials/webmax-subscription-tab.php:286
 msgid "Password"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:134
-msgid "Log In"
+#: admin/partials/webmax-subscription-tab.php:297
+#: admin/partials/webmax-subscription-tab.php:299
+msgid "Create Free Account & Turn On Toolbar"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:137
-msgid "Create Account"
+#: admin/partials/webmax-subscription-tab.php:298
+msgid "Sign In & Turn On Toolbar"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:145
-msgid "Choose a Plan"
+#: admin/partials/webmax-subscription-tab.php:305
+#: admin/partials/webmax-subscription-tab.php:307
+msgid "Already have a WebMax account? Sign in"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:147
-msgid "Plans are provided by WebMax. Payment is completed on webmax.co using the same checkout flow as the WebMax dashboard."
+#: admin/partials/webmax-subscription-tab.php:306
+msgid "Need a free account? Create one"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:156
-msgid "No plans are available right now. Try again later."
+#: admin/partials/webmax-subscription-tab.php:315
+msgid "Plans"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:160
+#: admin/partials/webmax-subscription-tab.php:325
 msgid "Billing period"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:162
+#: admin/partials/webmax-subscription-tab.php:326
 msgid "Monthly"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:163
+#: admin/partials/webmax-subscription-tab.php:328
 msgid "Yearly"
 msgstr ""
 
-#. translators: %s: price amount
-#: admin/partials/webmax-subscription-tab.php:186
-#, php-format
-msgid "$%s / month"
+#: admin/partials/webmax-subscription-tab.php:329
+msgid "Two months free"
 msgstr ""
 
-#: admin/partials/webmax-subscription-tab.php:210
-msgid "Connect account to subscribe"
+#: admin/partials/webmax-subscription-tab.php:332
+msgid "Monthly plans can be canceled anytime. Switch to Yearly for Two months free."
 msgstr ""
 
-#. translators: 1: required PHP version, 2: current PHP version
+#: admin/partials/webmax-subscription-tab.php:366
+msgid "Current plan"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:369
+msgid "Start free on WordPress"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:396
+#: admin/partials/webmax-subscription-tab.php:398
+msgid "Compare features"
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:397
+msgid "Every plan includes the full WebMax Accessibility Toolbar. Paid plans add higher monthly page views, a short code snippet for other websites, and email support. Pro adds hands-on fixes by our team."
+msgstr ""
+
+#: admin/partials/webmax-subscription-tab.php:442
+msgid "Yearly plans: cancel within 30 days of purchase for a full refund. After 30 days, yearly plans aren't refunded. Monthly plans are paid one month at a time and don't renew automatically. A month you've paid for isn't refunded. If we charged you by mistake, we'll make it right."
+msgstr ""
+
 #: includes/class-webmax-activator.php:41
-#, php-format
 msgid "WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA requires PHP %1$s or higher. You are running PHP %2$s."
 msgstr ""
 
@@ -616,9 +810,7 @@ msgstr ""
 msgid "Plugin Activation Error"
 msgstr ""
 
-#. translators: 1: required WordPress version, 2: current WordPress version
 #: includes/class-webmax-activator.php:57
-#, php-format
 msgid "WebMax Accessibility Widget for WCAG, ADA, Section 508 & EAA requires WordPress %1$s or higher. You are running WordPress %2$s."
 msgstr ""
 
@@ -630,16 +822,144 @@ msgstr ""
 msgid "WebMax API request failed."
 msgstr ""
 
-#: includes/class-webmax-api.php:221
+#: includes/class-webmax-api.php:223
 msgid "Missing site ID."
 msgstr ""
 
-#: includes/class-webmax-api.php:250
+#: includes/class-webmax-api.php:252
 msgid "Invalid response from initWidget."
 msgstr ""
 
-#: includes/class-webmax-api.php:256
+#: includes/class-webmax-api.php:258
 msgid "initWidget request failed."
+msgstr ""
+
+#: includes/class-webmax-fixes.php:77
+msgid "Page language"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:78
+msgid "If a page does not say what language it is in, WebMax adds your site language, so screen readers can pick the right voice."
+msgstr ""
+
+#: includes/class-webmax-fixes.php:81
+msgid "Icon buttons and links with no name"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:82
+msgid "WebMax gives icon-only buttons and links a name such as \"Search\" or \"Menu\" when it can tell what the icon is for. If it cannot tell, it leaves the icon alone and lists it for you."
+msgstr ""
+
+#: includes/class-webmax-fixes.php:85
+msgid "Vague \"Read more\" links"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:86
+msgid "WebMax gives links that only say \"Read more\" or \"Learn more\" a name that includes the title of what they open. The words on the screen do not change."
+msgstr ""
+
+#: includes/class-webmax-fixes.php:89
+msgid "Missing image alt text"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:90
+msgid "WebMax adds alt text to images with no alt attribute by copying text already on the page, such as a figure caption, a link label, or the image's own title. It doesn't use AI or the file name. Please check the added alt text. Existing alt attributes (including empty ones) are left alone, and images with no usable text are listed for you."
+msgstr ""
+
+#: includes/class-webmax-fixes.php:93
+msgid "Low text contrast (inline styles)"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:94
+msgid "WebMax adjusts low-contrast text only when both text color and background color can be read from inline styles, aiming for WCAG AA with the smallest color change. Colors from stylesheets or images are left alone and listed for you."
+msgstr ""
+
+#: includes/class-webmax-fixes.php:97
+msgid "Keyboard focus outline"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:98
+msgid "WebMax adds a focus outline style for keyboard Tab navigation. It doesn't change the layout or override focus styles your theme already sets."
+msgstr ""
+
+#: includes/class-webmax-fixes.php:110
+msgid "Menu"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:111
+msgid "Close"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:112
+msgid "Search"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:113
+msgid "Cart"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:114
+msgid "Next"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:115
+msgid "Previous"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:116
+msgid "Play"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:117
+msgid "Pause"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:119
+msgid "Phone"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:121
+msgid "%1$s about %2$s"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:123
+msgid "%1$s to read about %2$s"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:309
+msgid "One-click changes"
+msgstr ""
+
+#: includes/class-webmax-fixes.php:467
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: includes/class-webmax-free-plan.php:178
+msgid "%1$s of %2$s free page views used this month. The count starts again on %3$s."
+msgstr ""
+
+#: includes/class-webmax-free-plan.php:232
+msgid "You've used %1$s of your %2$s free page views this month. If you expect more visitors, you can see the plans any time."
+msgstr ""
+
+#: includes/class-webmax-free-plan.php:239
+msgid "You've used all %s free page views this month. The toolbar is still running for your visitors. See the plans to pick one that fits your traffic."
+msgstr ""
+
+#: includes/class-webmax-free-plan.php:245
+msgid "You've used all %1$s free page views this month. The toolbar is paused until %2$s, when the count starts again. See the plans to turn it back on right away."
+msgstr ""
+
+#: includes/class-webmax-free-plan.php:295
+msgid "See plans"
+msgstr ""
+
+#: includes/class-webmax-free-plan.php:356
+msgid "You do not have permission to do that."
+msgstr ""
+
+#: includes/class-webmax-free-plan.php:375
+msgid "Powered by WebMax"
 msgstr ""
 
 #: includes/class-webmax-rest.php:73
@@ -648,4 +968,24 @@ msgstr ""
 
 #: includes/class-webmax-rest.php:85
 msgid "Invalid siteID for this site."
+msgstr ""
+
+#: includes/class-webmax-review-notice.php:263
+msgid "If you've been using WebMax Accessibility, would you leave an %1$shonest WordPress.org review%2$s — good or bad? If you need help with something, you can also start a topic in the %3$ssupport forum%4$s."
+msgstr ""
+
+#: includes/class-webmax-review-notice.php:273
+msgid "Leave a review"
+msgstr ""
+
+#: includes/class-webmax-review-notice.php:274
+msgid "Maybe later"
+msgstr ""
+
+#: includes/class-webmax-review-notice.php:275
+msgid "No thanks"
+msgstr ""
+
+#: includes/class-webmax-review-notice.php:316
+msgid "Unknown action."
 msgstr ""

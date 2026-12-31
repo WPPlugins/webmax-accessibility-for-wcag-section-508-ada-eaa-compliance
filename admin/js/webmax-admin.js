@@ -302,16 +302,30 @@
 	function initBilling() {
 		function updatePlanPrices() {
 			var period = $('#webmax_billing_period').val() || 'monthly';
-			$('.webmax-plan-card').each(function () {
+			var isYearly = period === 'yearly';
+			$('.wm-wp-plans712').attr('data-billing', isYearly ? 'yearly' : 'monthly');
+			$('.wm-wp-toggle-btn').each(function () {
+				var choice = $(this).attr('data-billing-choice');
+				$(this).attr('aria-pressed', choice === period ? 'true' : 'false');
+			});
+			$('.wm-wp-card').each(function () {
 				var $card = $(this);
-				var amount = period === 'yearly' ? $card.data('yearly') : $card.data('monthly');
-				var label = period === 'yearly'
-					? '$' + Number(amount).toFixed(2) + ' / year'
-					: '$' + Number(amount).toFixed(2) + ' / month';
-				$card.find('[data-price-label]').text(label);
+				$card.find('[data-price-monthly]').each(function () {
+					$(this).text(isYearly ? $(this).attr('data-price-yearly') : $(this).attr('data-price-monthly'));
+				});
+				$card.find('[data-period-monthly]').each(function () {
+					$(this).text(isYearly ? $(this).attr('data-period-yearly') : $(this).attr('data-period-monthly'));
+				});
+				$card.find('[data-sub-monthly]').each(function () {
+					$(this).text(isYearly ? $(this).attr('data-sub-yearly') : $(this).attr('data-sub-monthly'));
+				});
 			});
 		}
 
+		$(document).on('click', '.wm-wp-toggle-btn', function () {
+			var choice = $(this).attr('data-billing-choice') === 'yearly' ? 'yearly' : 'monthly';
+			$('#webmax_billing_period').val(choice).trigger('change');
+		});
 		$('#webmax_billing_period').on('change', updatePlanPrices);
 		updatePlanPrices();
 

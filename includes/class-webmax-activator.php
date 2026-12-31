@@ -70,6 +70,9 @@ class WebMax_Activator {
 		// app_id is empty until the site owner connects a WebMax account.
 		add_option( 'webmax_settings', WebMax::get_default_settings() );
 
+		// 1.2.0: start the review-notice clock (never overwrites an existing value).
+		add_option( 'webmax_installed_at', time(), '', 'no' );
+
 		// 1.1.0: send the admin straight to the setup screen after a single Activate (skipped when already connected).
 		if ( ! WebMax::is_connected() ) {
 			set_transient( 'webmax_activation_redirect', 1, MINUTE_IN_SECONDS );
